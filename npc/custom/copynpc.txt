@@ -1,0 +1,258 @@
+prontera,141,201,3	script	Copy Master	4_F_SHADOWCHASER,{    
+    // Main dialog
+    mes "[Copy Master]";
+    mes "Welcome! Would you like to use Plagiarism or Reproduce?";
+    next;
+    
+    // Options
+    mes "Select an option:";
+    mes "1. Plagiarism";
+    mes "2. Reproduce";
+    switch(select("Plagiarism:Reproduce:Remove Skills")) {
+        case 1:
+	if (getskilllv("RG_PLAGIARISM") < 1) {
+		mes "You must have Plagiarism learned before you start copying a skill.";
+		close;
+	} else { goto Plagiarism; }
+        case 2:
+	if (getskilllv("SC_REPRODUCE") < 1) {
+		mes "You must have Reproduce learned before you start copying a skill.";
+		close;
+	} else { goto Reproduce; }
+        case 3:
+    		switch(select("Remove Plagiarism:Remove Reproduce:Remove All Skills")) {
+			case1:
+				mes "Removing Skill.";
+				plagiarizeskillreset 1;
+				close;
+			case2:
+				mes "Removing Skill.";
+				plagiarizeskillreset 2;
+				close;
+			case3:
+				mes "Removing Skills.";
+				plagiarizeskillreset 1;
+				plagiarizeskillreset 2;
+				close;
+			}
+    }
+
+    // Plagiarism Section
+    Plagiarism:
+	if (getstatus(SC_PRESERVE) == true ) {
+		mes "You can't learn new skill while having preserve on.";
+		close;
+	} else {
+   	mes "[Copy Master]";
+    	mes "Here is a list of available skills you can Plagiarize:";
+   	menu 	"Bash",SM_BASH,"Magnum Break",SM_MAGNUM,"Napalm Beat",MG_NAPALMBEAT,
+		"Soul Strike",MG_SOULSTRIKE,"Cold Bolt",MG_COLDBOLT,"Frost Diver",MG_FROSTDIVER,
+		"Fire Ball",MG_FIREBALL,"Fire Wall",MG_FIREWALL,"Fire Bolt",MG_FIREBOLT,
+		"Lightning Bolt",MG_LIGHTNINGBOLT,"Thunderstorm",MG_THUNDERSTORM,"Ruwach",AL_RUWACH,
+		"Heal",AL_HEAL,"Mammonite",MC_MAMMONITE,"Double Strafe",AC_DOUBLE,
+		"Arrow Shower",AC_SHOWER,"Envenom",TF_POISON,"Resurrection",ALL_RESURRECTION,
+		"Bowling Bash",KN_BOWLINGBASH,"Aspersio",PR_ASPERSIO,"B.S. Sacramenti",PR_BENEDICTIO,
+		"Sanctuary",PR_SANCTUARY,"Turn Undead",PR_TURNUNDEAD,"Magnus Exorcismus",PR_MAGNUS,
+		"Fire Pillar",WZ_FIREPILLAR,"Sightrasher",WZ_SIGHTRASHER,"Meteor Storm",WZ_METEOR,
+		"Jupitel Thunder",WZ_JUPITEL,"Lord of Vermilion",WZ_VERMILION,"Water Ball",WZ_WATERBALL,
+		"Frost Nova",WZ_FROSTNOVA,"Storm Gust",WZ_STORMGUST,"Earth Spike",WZ_EARTHSPIKE,
+		"Heaven's Drive",WZ_HEAVENDRIVE,"Land Mine",HT_LANDMINE,"Freezing Trap",HT_FREEZINGTRAP,
+		"Blast Mine",HT_BLASTMINE,"Claymore Trap",HT_CLAYMORETRAP,"Venom Splasher",AS_SPLASHER,
+		"Arrow Repel",AC_CHARGEARROW,"Stone Fling",TF_THROWSTONE,"Holy Light",AL_HOLYLIGHT,
+		"Back Stab",RG_BACKSTAP,"Bomb",AM_DEMONSTRATION,"Acid Terror",AM_ACIDTERROR,
+		"Smite",CR_SHIELDCHARGE,"Shield Boomerang",CR_SHIELDBOOMERANG,"Holy Cross",CR_HOLYCROSS,
+		"Grand Cross",CR_GRANDCROSS,"Raging Trifecta Blow",MO_TRIPLEATTACK,"Occult Impaction",MO_INVESTIGATE,
+		"Throw Spirit Sphere",MO_FINGEROFFENSIVE,"Asura Strike",MO_EXTREMITYFIST,"Raging Quadruple Blow",MO_CHAINCOMBO,
+		"Throw Tomahawk",ITM_TOMAHAWK,"Flying Kick",TK_JUMPKICK,"Throw Zeny",NJ_ZENYNAGE,
+		"Improvised Defense",NJ_TATAMIGAESHI,"Vanishing Slash",NJ_KASUMIKIRI,"Shadow Leap",NJ_SHADOWJUMP,
+		"Shadow Slash",NJ_KIRIKAGE,"Cicada Skin Sheeding",NJ_UTSUSEMI,"Crimson Fire Petal",NJ_KOUENKA,
+		"Crimson Fire Formation",NJ_KAENSIN,"Raging Fire Dragon",NJ_BAKUENRYU,"Spear of Ice",NJ_HYOUSENSOU,
+		"Ice Meteor",NJ_HYOUSYOURAKU,"Wind Blade",NJ_HUUJIN,"Lightning Strike of Destruction",NJ_RAIGEKISAI,
+		"Kamaitachi",NJ_KAMAITACHI,"Charge Attack",KN_CHARGEATK,"Throw Venom Knife",AS_VENOMKNIFE,
+		"Sight Blaster",WZ_SIGHTBLASTER,"Phantasmic Arrow",HT_PHANTASMIC,"Ki Translation",MO_KITRANSLATION,
+		"Rapid Throw",KO_MUCHANAGE;
+	}
+SM_BASH: plagiarizeskill 5,getskilllv("RG_PLAGIARISM");	close3;
+SM_MAGNUM: plagiarizeskill 7,getskilllv("RG_PLAGIARISM");	close3;
+MG_NAPALMBEAT: plagiarizeskill 11,getskilllv("RG_PLAGIARISM");	close3;
+MG_SOULSTRIKE: plagiarizeskill 13,getskilllv("RG_PLAGIARISM");	close3;
+MG_COLDBOLT: plagiarizeskill 14,getskilllv("RG_PLAGIARISM");	close3;
+MG_FROSTDIVER: plagiarizeskill 15,getskilllv("RG_PLAGIARISM");	close3;
+MG_FIREBALL: plagiarizeskill 17,getskilllv("RG_PLAGIARISM");	close3;
+MG_FIREWALL: plagiarizeskill 18,getskilllv("RG_PLAGIARISM");	close3;
+MG_FIREBOLT: plagiarizeskill 19,getskilllv("RG_PLAGIARISM");	close3;
+MG_LIGHTNINGBOLT: plagiarizeskill 20,getskilllv("RG_PLAGIARISM");	close3;
+MG_THUNDERSTORM: plagiarizeskill 21,getskilllv("RG_PLAGIARISM");	close3;
+AL_RUWACH: plagiarizeskill 24,getskilllv("RG_PLAGIARISM");	close3;
+AL_HEAL: plagiarizeskill 28,getskilllv("RG_PLAGIARISM");	close3;
+MC_MAMMONITE: plagiarizeskill 42,getskilllv("RG_PLAGIARISM");	close3;
+AC_DOUBLE: plagiarizeskill 46,getskilllv("RG_PLAGIARISM");	close3;
+AC_SHOWER: plagiarizeskill 47,getskilllv("RG_PLAGIARISM");	close3;
+TF_POISON: plagiarizeskill 52,getskilllv("RG_PLAGIARISM");	close3;
+ALL_RESURRECTION: plagiarizeskill 54,getskilllv("RG_PLAGIARISM");	close3;
+KN_BOWLINGBASH: plagiarizeskill 62,getskilllv("RG_PLAGIARISM");	close3;
+PR_ASPERSIO: plagiarizeskill 68,getskilllv("RG_PLAGIARISM");	close3;
+PR_BENEDICTIO: plagiarizeskill 69,getskilllv("RG_PLAGIARISM");	close3;
+PR_SANCTUARY: plagiarizeskill 70,getskilllv("RG_PLAGIARISM");	close3;
+PR_TURNUNDEAD: plagiarizeskill 77,getskilllv("RG_PLAGIARISM");	close3;
+PR_MAGNUS: plagiarizeskill 79,getskilllv("RG_PLAGIARISM");	close3;
+WZ_FIREPILLAR: plagiarizeskill 80,getskilllv("RG_PLAGIARISM");	close3;
+WZ_SIGHTRASHER: plagiarizeskill 81,getskilllv("RG_PLAGIARISM");	close3;
+WZ_METEOR: plagiarizeskill 83,getskilllv("RG_PLAGIARISM");	close3;
+WZ_JUPITEL: plagiarizeskill 84,getskilllv("RG_PLAGIARISM");	close3;
+WZ_VERMILION: plagiarizeskill 85,getskilllv("RG_PLAGIARISM");	close3;
+WZ_WATERBALL: plagiarizeskill 86,getskilllv("RG_PLAGIARISM");	close3;
+WZ_FROSTNOVA: plagiarizeskill 88,getskilllv("RG_PLAGIARISM");	close3;
+WZ_STORMGUST: plagiarizeskill 89,getskilllv("RG_PLAGIARISM");	close3;
+WZ_EARTHSPIKE: plagiarizeskill 90,getskilllv("RG_PLAGIARISM");	close3;
+WZ_HEAVENDRIVE: plagiarizeskill 91,getskilllv("RG_PLAGIARISM");	close3;
+HT_LANDMINE: plagiarizeskill 116,getskilllv("RG_PLAGIARISM");	close3;
+HT_FREEZINGTRAP: plagiarizeskill 121,getskilllv("RG_PLAGIARISM");	close3;
+HT_BLASTMINE: plagiarizeskill 122,getskilllv("RG_PLAGIARISM");	close3;
+HT_CLAYMORETRAP: plagiarizeskill 123,getskilllv("RG_PLAGIARISM");	close3;
+AS_SPLASHER: plagiarizeskill 141,getskilllv("RG_PLAGIARISM");	close3;
+AC_CHARGEARROW: plagiarizeskill 148,getskilllv("RG_PLAGIARISM");	close3;
+TF_THROWSTONE: plagiarizeskill 152,getskilllv("RG_PLAGIARISM");	close3;
+AL_HOLYLIGHT: plagiarizeskill 156,getskilllv("RG_PLAGIARISM");	close3;
+RG_BACKSTAP: plagiarizeskill 212,getskilllv("RG_PLAGIARISM");	close3;
+AM_DEMONSTRATION: plagiarizeskill 229,getskilllv("RG_PLAGIARISM");	close3;
+AM_ACIDTERROR: plagiarizeskill 230,getskilllv("RG_PLAGIARISM");	close3;
+CR_SHIELDCHARGE: plagiarizeskill 250,getskilllv("RG_PLAGIARISM");	close3;
+CR_SHIELDBOOMERANG: plagiarizeskill 251,getskilllv("RG_PLAGIARISM");	close3;
+CR_HOLYCROSS: plagiarizeskill 253,getskilllv("RG_PLAGIARISM");	close3;
+CR_GRANDCROSS: plagiarizeskill 254,getskilllv("RG_PLAGIARISM");	close3;
+MO_TRIPLEATTACK: plagiarizeskill 263,getskilllv("RG_PLAGIARISM");	close3;
+MO_INVESTIGATE: plagiarizeskill 266,getskilllv("RG_PLAGIARISM");	close3;
+MO_FINGEROFFENSIVE: plagiarizeskill 267,getskilllv("RG_PLAGIARISM");	close3;
+MO_EXTREMITYFIST: plagiarizeskill 271,getskilllv("RG_PLAGIARISM");	close3;
+MO_CHAINCOMBO: plagiarizeskill 272,getskilllv("RG_PLAGIARISM");	close3;
+ITM_TOMAHAWK: plagiarizeskill 337,getskilllv("RG_PLAGIARISM");	close3;
+TK_JUMPKICK: plagiarizeskill 421,getskilllv("RG_PLAGIARISM");	close3;
+NJ_ZENYNAGE: plagiarizeskill 526,getskilllv("RG_PLAGIARISM");	close3;
+NJ_TATAMIGAESHI: plagiarizeskill 527,getskilllv("RG_PLAGIARISM");	close3;
+NJ_KASUMIKIRI: plagiarizeskill 528,getskilllv("RG_PLAGIARISM");	close3;
+NJ_SHADOWJUMP: plagiarizeskill 529,getskilllv("RG_PLAGIARISM");	close3;
+NJ_KIRIKAGE: plagiarizeskill 530,getskilllv("RG_PLAGIARISM");	close3;
+NJ_UTSUSEMI: plagiarizeskill 531,getskilllv("RG_PLAGIARISM");	close3;
+NJ_KOUENKA: plagiarizeskill 534,getskilllv("RG_PLAGIARISM");	close3;
+NJ_KAENSIN: plagiarizeskill 535,getskilllv("RG_PLAGIARISM");	close3;
+NJ_BAKUENRYU: plagiarizeskill 536,getskilllv("RG_PLAGIARISM");	close3;
+NJ_HYOUSENSOU: plagiarizeskill 537,getskilllv("RG_PLAGIARISM");	close3;
+NJ_HYOUSYOURAKU: plagiarizeskill 539,getskilllv("RG_PLAGIARISM");	close3;
+NJ_HUUJIN: plagiarizeskill 540,getskilllv("RG_PLAGIARISM");	close3;
+NJ_RAIGEKISAI: plagiarizeskill 541,getskilllv("RG_PLAGIARISM");	close3;
+NJ_KAMAITACHI: plagiarizeskill 542,getskilllv("RG_PLAGIARISM");	close3;
+KN_CHARGEATK: plagiarizeskill 1001,getskilllv("RG_PLAGIARISM");	close3;
+AS_VENOMKNIFE: plagiarizeskill 1004,getskilllv("RG_PLAGIARISM");	close3;
+WZ_SIGHTBLASTER: plagiarizeskill 1006,getskilllv("RG_PLAGIARISM");	close3;
+HT_PHANTASMIC: plagiarizeskill 1009,getskilllv("RG_PLAGIARISM");	close3;
+MO_KITRANSLATION: plagiarizeskill 1015,getskilllv("RG_PLAGIARISM");	close3;
+KO_MUCHANAGE: plagiarizeskill 3008,getskilllv("RG_PLAGIARISM");	close3;
+
+
+    // Reproduce Section
+    Reproduce:
+	if (getstatus(SC__REPRODUCE) == false ) {
+		mes "You can't learn new skill without turning on Reproduce.";
+		close;
+	} else 	{
+   	mes "[Copy Master]";
+    	mes "Here is a list of available skills you can Reproduce:";
+	menu	"Sonic Wave",RK_SONICWAVE,"Wind Cutter",RK_WINDCUTTER,
+		"Ignition Break",RK_IGNITIONBREAK,"Soul Expansion",WL_SOULEXPANSION,
+		"Frosty Misty",WL_FROSTMISTY,"Jack Frost",WL_JACKFROST,
+		"Drain Life",WL_DRAINLIFE,"Crimson Rock",WL_CRIMSONROCK,
+		"Hell Inferno",WL_HELLINFERNO,"Comet",WL_COMET,
+		"Chain Lightning",WL_CHAINLIGHTNING,"Earth Strain",WL_EARTHSTRAIN,
+		"Tetra Vortex",WL_TETRAVORTEX,"Cross Impact",GC_CROSSIMPACT,
+		"Dark Illusion",GC_DARKILLUSION,"Phantom Menace",GC_PHANTOMMENACE,
+		"Judex",AB_JUDEX,"Adoramus",AB_ADORAMUS,
+		"Highness Heal",AB_HIGHNESSHEAL,"Duple Light",AB_DUPLELIGHT,
+		"Arrow Storm",RA_ARROWSTORM,"Aimed Bolt",RA_AIMEDBOLT,
+		"Cluster Bomb",RA_CLUSTERBOMB,"Firing Trap",RA_FIRINGTRAP,
+		"Icebound Trap",RA_ICEBOUNDTRAP,"Fatal Menace",SC_FATALMENACE,
+		"Triangle Shot",SC_TRIANGLESHOT,"Feint Bomb",SC_FEINTBOMB,
+		"Shield Press",LG_SHIELDPRESS,"Earth Drive",LG_EARTHDRIVE,
+		"Sky Net Blow",SR_SKYNETBLOW,"Earth Shaker",SR_EARTHSHAKER,
+		"Tiger Cannon",SR_TIGERCANNON,"Rampage Blaster",SR_RAMPAGEBLASTER,
+		"Knuckle Arrow",SR_KNUCKLEARROW,"Windmill",SR_WINDMILL,
+		"Gate of Hell",SR_GATEOFHELL,"Gentle Touch - Quiet",SR_GENTLETOUCH_QUIET,
+		"Howling of Lion",SR_HOWLINGOFLION,"Ride In Lightening",SR_RIDEINLIGHTNING,
+		"Metallic Sound",WM_METALICSOUND,"Severe Rainstorm",WM_SEVERE_RAINSTORM,
+		"Fire Walk",SO_FIREWALK,"Electric Walk",SO_ELECTRICWALK,
+		"Earth Grave",SO_EARTHGRAVE,"Diamond Dust",SO_DIAMONDDUST,
+		"Poison Buster",SO_POISON_BUSTER,"Psychic Wave",SO_PSYCHIC_WAVE,
+		"Cloud Kill",SO_CLOUD_KILL,"Varetyr Spear",SO_VARETYR_SPEAR,
+		"Thorn Trap",GN_THORNS_TRAP,"Blood Sucker",GN_BLOOD_SUCKER,
+		"Spore Explosion",GN_SPORE_EXPLOSION,"Wall of Thorns",GN_WALLOFTHORN,
+		"Crazy Weed",GN_CRAZYWEED,"Hell's Plant",GN_HELLS_PLANT,
+		"Dark Claw",GC_DARKCROW,"Illusion Doping",GN_ILLUSIONDOPING,
+		"Magma Eruption",NC_MAGMA_ERUPTION;
+		}
+
+RK_SONICWAVE: plagiarizeskill 2002,getskilllv("SC_REPRODUCE");	close3;
+RK_WINDCUTTER: plagiarizeskill 2005,getskilllv("SC_REPRODUCE");	close3;
+RK_IGNITIONBREAK: plagiarizeskill 2006,getskilllv("SC_REPRODUCE");	close3;
+WL_SOULEXPANSION: plagiarizeskill 2202,getskilllv("SC_REPRODUCE");	close3;
+WL_FROSTMISTY: plagiarizeskill 2203,getskilllv("SC_REPRODUCE");	close3;
+WL_JACKFROST: plagiarizeskill 2204,getskilllv("SC_REPRODUCE");	close3;
+WL_DRAINLIFE: plagiarizeskill 2210,getskilllv("SC_REPRODUCE");	close3;
+WL_CRIMSONROCK: plagiarizeskill 2211,getskilllv("SC_REPRODUCE");	close3;
+WL_HELLINFERNO: plagiarizeskill 2212,getskilllv("SC_REPRODUCE");	close3;
+WL_COMET: plagiarizeskill 2213,getskilllv("SC_REPRODUCE");	close3;
+WL_CHAINLIGHTNING: plagiarizeskill 2214,getskilllv("SC_REPRODUCE");	close3;
+WL_EARTHSTRAIN: plagiarizeskill 2216,getskilllv("SC_REPRODUCE");	close3;
+WL_TETRAVORTEX: plagiarizeskill 2217,getskilllv("SC_REPRODUCE");	close3;
+GC_CROSSIMPACT: plagiarizeskill 2022,getskilllv("SC_REPRODUCE");	close3;
+GC_DARKILLUSION: plagiarizeskill 2023,getskilllv("SC_REPRODUCE");	close3;
+GC_PHANTOMMENACE: plagiarizeskill 2034,getskilllv("SC_REPRODUCE");	close3;
+AB_JUDEX: plagiarizeskill 2038,getskilllv("SC_REPRODUCE");	close3;
+AB_ADORAMUS: plagiarizeskill 2040,getskilllv("SC_REPRODUCE");	close3;
+AB_HIGHNESSHEAL: plagiarizeskill 2051,getskilllv("SC_REPRODUCE");	close3;
+AB_DUPLELIGHT: plagiarizeskill 2054,getskilllv("SC_REPRODUCE");	close3;
+RA_ARROWSTORM: plagiarizeskill 2233,getskilllv("SC_REPRODUCE");	close3;
+RA_AIMEDBOLT: plagiarizeskill 2236,getskilllv("SC_REPRODUCE");	close3;
+RA_CLUSTERBOMB: plagiarizeskill 2239,getskilllv("SC_REPRODUCE");	close3;
+RA_FIRINGTRAP: plagiarizeskill 2253,getskilllv("SC_REPRODUCE");	close3;
+RA_ICEBOUNDTRAP: plagiarizeskill 2254,getskilllv("SC_REPRODUCE");	close3;
+SC_FATALMENACE: plagiarizeskill 2284,getskilllv("SC_REPRODUCE");	close3;
+SC_TRIANGLESHOT: plagiarizeskill 2288,getskilllv("SC_REPRODUCE");	close3;
+SC_FEINTBOMB: plagiarizeskill 2304,getskilllv("SC_REPRODUCE");	close3;
+LG_SHIELDPRESS: plagiarizeskill 2310,getskilllv("SC_REPRODUCE");	close3;
+LG_EARTHDRIVE: plagiarizeskill 2323,getskilllv("SC_REPRODUCE");	close3;
+SR_SKYNETBLOW: plagiarizeskill 2327,getskilllv("SC_REPRODUCE");	close3;
+SR_EARTHSHAKER: plagiarizeskill 2328,getskilllv("SC_REPRODUCE");	close3;
+SR_TIGERCANNON: plagiarizeskill 2330,getskilllv("SC_REPRODUCE");	close3;
+SR_RAMPAGEBLASTER: plagiarizeskill 2332,getskilllv("SC_REPRODUCE");	close3;
+SR_KNUCKLEARROW: plagiarizeskill 2336,getskilllv("SC_REPRODUCE");	close3;
+SR_WINDMILL: plagiarizeskill 2337,getskilllv("SC_REPRODUCE");	close3;
+SR_GATEOFHELL: plagiarizeskill 2343,getskilllv("SC_REPRODUCE");	close3;
+SR_GENTLETOUCH_QUIET: plagiarizeskill 2344,getskilllv("SC_REPRODUCE");	close3;
+SR_HOWLINGOFLION: plagiarizeskill 2517,getskilllv("SC_REPRODUCE");	close3;
+SR_RIDEINLIGHTNING: plagiarizeskill 2518,getskilllv("SC_REPRODUCE");	close3;
+WM_METALICSOUND: plagiarizeskill 2413,getskilllv("SC_REPRODUCE");	close3;
+WM_SEVERE_RAINSTORM: plagiarizeskill 2418,getskilllv("SC_REPRODUCE");	close3;
+SO_FIREWALK: plagiarizeskill 2443,getskilllv("SC_REPRODUCE");	close3;
+SO_ELECTRICWALK: plagiarizeskill 2444,getskilllv("SC_REPRODUCE");	close3;
+SO_EARTHGRAVE: plagiarizeskill 2446,getskilllv("SC_REPRODUCE");	close3;
+SO_DIAMONDDUST: plagiarizeskill 2447,getskilllv("SC_REPRODUCE");	close3;
+SO_POISON_BUSTER: plagiarizeskill 2448,getskilllv("SC_REPRODUCE");	close3;
+SO_PSYCHIC_WAVE: plagiarizeskill 2449,getskilllv("SC_REPRODUCE");	close3;
+SO_CLOUD_KILL: plagiarizeskill 2450,getskilllv("SC_REPRODUCE");	close3;
+SO_VARETYR_SPEAR: plagiarizeskill 2454,getskilllv("SC_REPRODUCE");	close3;
+GN_THORNS_TRAP: plagiarizeskill 2479,getskilllv("SC_REPRODUCE");	close3;
+GN_BLOOD_SUCKER: plagiarizeskill 2480,getskilllv("SC_REPRODUCE");	close3;
+GN_SPORE_EXPLOSION: plagiarizeskill 2481,getskilllv("SC_REPRODUCE");	close3;
+GN_WALLOFTHORN: plagiarizeskill 2482,getskilllv("SC_REPRODUCE");	close3;
+GN_CRAZYWEED: plagiarizeskill 2483,getskilllv("SC_REPRODUCE");	close3;
+GN_HELLS_PLANT: plagiarizeskill 2490,getskilllv("SC_REPRODUCE");	close3;
+GC_DARKCROW: plagiarizeskill 5001,getskilllv("SC_REPRODUCE");	close3;
+GN_ILLUSIONDOPING: plagiarizeskill 5003,getskilllv("SC_REPRODUCE");	close3;
+NC_MAGMA_ERUPTION: plagiarizeskill 5006,getskilllv("SC_REPRODUCE");	close3;
+
+
+}
+
+tra_fild,117,176,3	duplicate(Copy Master)	Copy Master#2	4_F_SHADOWCHASER
+tra_fild,91,83,5	duplicate(Copy Master)	Copy Master#3	4_F_SHADOWCHASER
+

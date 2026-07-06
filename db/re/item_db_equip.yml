@@ -9185,7 +9185,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bAtkEle,Ele_Earth;
       if (.@r >= 7) {
          bonus2 bAddRace,RC_Brute,10;
          bonus2 bAddRace,RC_Player_Doram,10;
@@ -58897,19 +58896,19 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 9157
-    AegisName: aegis_9157
+    AegisName: ice_seahorse_egg
     Name: Ice Seahorse Egg
     Type: PetEgg
   - Id: 9169
-    AegisName: aegis_9169
+    AegisName: C_Tower_Egg
     Name: Clock Tower Manager Egg
     Type: PetEgg
   - Id: 9170
-    AegisName: aegis_9170
+    AegisName:  Angelgolt_Egg
     Name: Angelgolt Egg
     Type: PetEgg
   - Id: 9171
-    AegisName: aegis_9171
+    AegisName: Timeholder_Egg
     Name: Timeholder Egg
     Type: PetEgg
   - Id: 9183
@@ -58925,15 +58924,15 @@ Body:
     Name: Skeggiold Egg
     Type: PetEgg
   - Id: 9190
-    AegisName: aegis_9190
+    AegisName: Clock_Egg
     Name: Clock Egg
     Type: PetEgg
   - Id: 9192
-    AegisName: aegis_9192
+    AegisName: giant_honet_egg
     Name: Giant Hornet Egg
     Type: PetEgg
   - Id: 9193
-    AegisName: aegis_9193
+    AegisName: mistress_egg
     Name: Mistress Egg
     Type: PetEgg
   - Id: 10001
@@ -63223,7 +63222,7 @@ Body:
     SubType: Revolver
     Buy: 20
     Weight: 1000
-    Attack: 60
+    Attack: 55
     Range: 7
     Slots: 2
     Jobs:
@@ -63232,7 +63231,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 50
+    EquipLevelMin: 100
     Refineable: true
     Script: |
       .@r = getrefine();
@@ -78869,16 +78868,8 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Top: true
-    Trade:
-      NoDrop: true
-      NoSell: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2296
-    Script: |
-      hateffect HAT_EF_C_15TH_NOV_HELMET,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_15TH_NOV_HELMET,false;
   - Id: 15953
     AegisName: C_Somtam
     Name: Costume Somtam
@@ -111097,6 +111088,10 @@ Body:
       NoAuction: true
     ArmorLevel: 1
     View: 181
+    Script: |
+      hateffect HAT_EF_2023RTC_S_Robe1,true;
+    UnEquipScript: |
+      hateffect HAT_EF_2023RTC_S_Robe1,false;
   - Id: 20623
     AegisName: C_2023RTC_S_Robe2
     Name: Costume Runner Up of ROS 2023
@@ -126776,7 +126771,7 @@ Body:
             .@val += 4;
          }
       }
-      bonus bAtkRate,.@val;
+      bonus2 bAddClass,Class_Normal,.@val;
       bonus bMatkRate,.@val;
   - Id: 24286
     AegisName: S_DoramMagical_Weapon
@@ -136323,7 +136318,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Shadow_Armor: true
     EquipLevelMin: 200
@@ -136337,7 +136332,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Shadow_Shoes: true
     EquipLevelMin: 200
@@ -136351,7 +136346,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Shadow_Right_Accessory: true
     EquipLevelMin: 200
@@ -136365,7 +136360,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Shadow_Left_Accessory: true
     EquipLevelMin: 200
@@ -136654,7 +136649,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bAtkRate,3;
       bonus bLongAtkRate,(.@r/2);
       bonus bShortAtkRate,(.@r/2);
@@ -136671,7 +136665,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bAtkRate,3;
       bonus bLongAtkRate,(.@r/2);
       bonus bShortAtkRate,(.@r/2);
@@ -136688,7 +136681,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bCritical,3;
       bonus bCritAtkRate,(.@r/2);
       if (.@r>=10) {
@@ -136704,7 +136696,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bCritical,3;
       bonus bCritAtkRate,(.@r/2);
       if (.@r>=10) {
@@ -136720,7 +136711,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bAtkRate,3;
       bonus bVariableCastrate,-(.@r/2);
       if (.@r>=10) {
@@ -136736,7 +136726,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bAtkRate,3;
       bonus bVariableCastrate,-(.@r/2);
       if (.@r>=10) {
@@ -136752,7 +136741,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bDef,30;
       bonus bRes,3*(.@r/2);
       if (.@r>=10) {
@@ -136768,7 +136756,6 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMaxHP,.@r*10;
       bonus bDef,30;
       bonus bRes,3*(.@r/2);
       if (.@r>=10) {
@@ -139106,14 +139093,13 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus bMatk,(.@r/2)*10;
-      bonus2 bSkillAtk,"SO_EARTHGRAVE",(.@r/3)*12;
-      if (.@r>=9) {
+      bonus bMatk,.@r*10;
+      if (.@r>=3)
+         bonus2 bSkillAtk,"SO_EARTHGRAVE",.@r/3;
+      if (.@r>=9)
          bonus bVariableCastrate,-10;
-         if (.@r>=11) {
-            bonus2 bSkillCooldown,"SO_PSYCHIC_WAVE",-1000;
-         }
-      }
+      if (.@r>=11)
+         bonus2 bSkillCooldown,"SO_PSYCHIC_WAVE",-1000;
   - Id: 26119
     AegisName: Rebeginer_SO_Rod
     Name: Beginner Sorcerer's Staff
@@ -142819,10 +142805,10 @@ Body:
       bonus bUnbreakableWeapon;
       bonus bPerfectHitAddRate,5;
       bonus2 bSkillAtk,"MT_RUSH_STRIKE",15+7*(.@r/4);
-      bonus bNonCritAtkRate,3*(.@r/3);
+      bonus bShortAtkRate,3*(.@r/3);
       bonus bBaseAtk,35*(.@r/3);
       if (.@r>=7) {
-         bonus bNonCritAtkRate,25;
+         bonus bShortAtkRate,25;
          if (.@r>=9) {
             bonus bAspdRate,10;
             bonus bPAtk,5;
@@ -153921,7 +153907,7 @@ Body:
     View: 755
   - Id: 31176
     AegisName: C_Looking
-    Name: Costume Always Watching
+    Name: Costumen Always Watching
     Type: Armor
     Locations:
       Costume_Head_Top: true
@@ -163618,13 +163604,13 @@ Body:
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
          bonus bBaseAtk,40;
-         if (.@r>=9) {
-            bonus bLongAtkRate,7;
-            bonus2 bSkillAtk,"GN_CARTCANNON",15;
-            if (.@r>=11) {
-               bonus bDelayrate,-20;
-            }
-         }
+      }
+      if (.@r>=9) {
+         bonus bLongAtkRate,5;   /* note: 7 in description */
+         bonus2 bSkillAtk,"GN_CARTCANNON",15;
+      }
+      if (.@r>=11) {
+         bonus bDelayrate,-20;
       }
   - Id: 32353
     AegisName: G_Knight_JewelSword
@@ -169538,19 +169524,8 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Top: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2284
-    Script: |
-      hateffect HAT_EF_EFST_C_20TH_ANNIVERSARY_HAT,true;
-    UnEquipScript: |
-      hateffect HAT_EF_EFST_C_20TH_ANNIVERSARY_HAT,false;
   - Id: 400310
     AegisName: C_Indomitable_Crown
     Name: Costume Indomitable Crown    # !todo check english name
@@ -171421,16 +171396,8 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Top: true
-    Trade:
-      NoDrop: true
-      NoSell: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2344
-    Script: |
-      hateffect HAT_EF_C_1ST_EVT_HAT_MSP,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_1ST_EVT_HAT_MSP,false;
   - Id: 400403
     AegisName: aegis_400403
     Name: Costume Face Crusher (Middle)
@@ -174368,7 +174335,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Head_Top: true
     ArmorLevel: 2
@@ -176856,20 +176823,6 @@ Body:
              }
          }
       }
-  - Id: 400670
-    AegisName: C_CatCoffeeCup_WH
-    Name: Costume White Cat Coffee Cup
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-    ArmorLevel: 1
-    View: 2538
-    Trade:
-      NoDrop: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
   - Id: 400672
     AegisName: Marin_Pattern_Hat
     Name: Marin Pattern Hat
@@ -176946,8 +176899,12 @@ Body:
             bonus bLongAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus2 bAddEle,Ele_All,5;
-               bonus2 bMagicAddEle,Ele_All,5;
+               bonus2 bAddRace,RC_All,5;
+               bonus2 bAddRace,RC_Player_Human,-5;
+               bonus2 bAddRace,RC_Player_Doram,-5;
+               bonus2 bMagicAddRace,RC_All,5;
+               bonus2 bMagicAddRace,RC_Player_Human,-5;
+               bonus2 bMagicAddRace,RC_Player_Doram,-5;
                bonus bMatkRate,5;
                bonus bAtkRate,5;
                if (.@g>=ENCHANTGRADE_A) {
@@ -177454,7 +177411,6 @@ Body:
                bonus bFixedCast,-200;
                bonus bAtkRate,5;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bCritAtkRate,15;
                   bonus bLongAtkRate,15;
                   bonus bPAtk,5;
                }
@@ -178115,7 +178071,7 @@ Body:
     ArmorLevel: 1
     View: 2495
   - Id: 400752
-    AegisName: C_PGstone_Knit_Hat_GR
+    AegisName: aegis_400752
     Name: Costume Cat Paw Decorated Knit Hat (Green)
     Type: Armor
     Locations:
@@ -178353,8 +178309,8 @@ Body:
     ArmorLevel: 1
     View: 2521
   - Id: 400795
-    AegisName: C_Thornbush_Hairband_BU
-    Name: Costume Thornbush Hairband (Blue)
+    AegisName: aegis_400795
+    Name: Costume Thorn Tree Hairband (Blue)    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Top: true
@@ -178439,16 +178395,31 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 2717
+  - Id: 400952
+    AegisName: C_Violet_Starlight
+    Name: Costume Violet Starlight
+    Type: Armor
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    View: 2748
   - Id: 400956
-    AegisName: C_Chestnut_Helmet
-    Name: Costume Chestnut Mask
+    AegisName: aegis_400956
+    Name: "Costume: Nightmare Mask"    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 2722
   - Id: 400963
-    AegisName: C_Ear_Of_Nyar_WH
+    AegisName: aegis_400963
     Name: Costume Nyar's White Ears    # !todo check english name
     Type: Armor
     Locations:
@@ -178456,7 +178427,7 @@ Body:
     ArmorLevel: 1
     View: 2723
   - Id: 400964
-    AegisName: C_Ear_Of_Nyar_GY
+    AegisName: aegis_400964
     Name: Costume Nyar's Gray Ears    # !todo check english name
     Type: Armor
     Locations:
@@ -178568,7 +178539,7 @@ Body:
             bonus bPAtk,7;
             if (.@r>=12) {
                bonus bFixedCast,-500;
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                bonus bBaseAtk,50;
             }
          }
@@ -178625,7 +178596,7 @@ Body:
             bonus2 bAddRace,RC_Player_Doram,-15;
             bonus bPAtk,7;
             if (.@r>=12) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                bonus bDelayrate,-5;
                bonus bBaseAtk,50;
             }
@@ -178683,7 +178654,7 @@ Body:
             bonus2 bAddRace,RC_Player_Doram,-15;
             bonus bPAtk,7;
             if (.@r>=12) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                bonus bBaseAtk,75;
             }
          }
@@ -179167,7 +179138,7 @@ Body:
             bonus2 bAddRace,RC_Player_Doram,-15;
             bonus bPAtk,7;
             if (.@r>=12) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                bonus bVariableCastrate,-10;
                bonus bBaseAtk,50;
             }
@@ -179225,7 +179196,7 @@ Body:
             bonus2 bAddRace,RC_Player_Doram,-15;
             bonus bPAtk,7;
             if (.@r>=12) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                bonus bBaseAtk,75;
             }
          }
@@ -179596,14 +179567,6 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 2359
-  - Id: 401046
-    AegisName: C_Warm_PoongCha
-    Name: Costume Warm PoongCha    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-    ArmorLevel: 1
-    View: 2755
   - Id: 401055
     AegisName: Stardust_Crown_SV
     Name: Silver Stardust Crown    # !todo check english name
@@ -179824,7 +179787,7 @@ Body:
       .@r = getrefine();
       bonus bBaseAtk,3*(.@r/2);
       bonus bHit,5*(.@r/2);
-      bonus bNonCritAtkRate,3*(.@r/3);
+      bonus bShortAtkRate,3*(.@r/3);
       bonus bShortAtkRate,(.@r/3);
       bonus bAtkRate,2*(.@r/3);
       bonus2 bSkillAtk,"ABC_CHASING_BREAK",5*(.@r/4);
@@ -179925,7 +179888,7 @@ Body:
       .@r = getrefine();
       bonus bBaseAtk,3*(.@r/2);
       bonus bHit,5*(.@r/2);
-      bonus bNonCritAtkRate,3*(.@r/3);
+      bonus bShortAtkRate,3*(.@r/3);
       bonus bShortAtkRate,(.@r/3);
       bonus bAtkRate,2*(.@r/3);
       bonus2 bSkillAtk,"MT_RUSH_STRIKE",5*(.@r/4);
@@ -180162,7 +180125,7 @@ Body:
       .@r = getrefine();
       bonus bBaseAtk,3*(.@r/2);
       bonus bHit,5*(.@r/2);
-      bonus bNonCritAtkRate,3*(.@r/3);
+      bonus bShortAtkRate,3*(.@r/3);
       bonus bShortAtkRate,(.@r/3);
       bonus bAtkRate,2*(.@r/3);
       bonus2 bSkillAtk,"SKE_SKY_MOON",5*(.@r/4);
@@ -180188,46 +180151,21 @@ Body:
             }
          }
       }
-  - Id: 401148
-    AegisName: aegis_401148
-    Name: Costume Blue Poring Hairpin
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-    ArmorLevel: 1
-    View: 789
-  - Id: 401194
-    AegisName: aegis_401194
-    Name: Costume Passion Rabbit Ribbon    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-    ArmorLevel: 1
-    View: 2484
-  - Id: 401196
-    AegisName: aegis_401196
-    Name: Costume Striped Ribbon Hat
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-    ArmorLevel: 1
-    View: 2425
   - Id: 401207
     AegisName: C_CLB_GAT_button
-    Name: Costume Honor Eagle Five Brothers    # !todo check english name
+    Name: Costume Honor Eagle Five Brothers
     Type: Armor
     Locations:
       Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 2805
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
-      NoSell: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-    ArmorLevel: 1
-    View: 2805
   - Id: 410000
     AegisName: Resonate_Taego_J
     Name: Ancient Resonance
@@ -183370,7 +183308,7 @@ Body:
     ArmorLevel: 1
     View: 2437
   - Id: 410279
-    AegisName: aegis_410279
+    AegisName: Autumn_Full_Moon
     Name: Costume Autumn Fullmoon
     Type: Armor
     Locations:
@@ -183381,12 +183319,16 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_AUTUMN_FULL_MOON,false;
   - Id: 410280
-    AegisName: aegis_410280
-    Name: Costume Niflheim Night Sky
+    AegisName: C_Niflheim_Night_Sky
+    Name: Costume Niflheim night sky
     Type: Armor
     Locations:
       Costume_Head_Low: true
     ArmorLevel: 1
+    Script: |
+      hateffect HAT_EF_Niflheim_Night_Sky,true;
+    UnEquipScript: |
+      hateffect HAT_EF_Niflheim_Night_Sky,false;
   - Id: 410281
     AegisName: aegis_410281
     Name: Costume Tiger Face (Middle)
@@ -183989,6 +183931,8 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2541
     Trade:
       NoDrop: true
       NoTrade: true
@@ -183996,12 +183940,10 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-    ArmorLevel: 1
-    View: 2539
     Script: |
-      hateffect HAT_EF_C_DRAGON_GREEN_AURA,true;
+      hateffect HAT_EF_C_Dragon_Green_Aura,true;
     UnEquipScript: |
-      hateffect HAT_EF_C_DRAGON_GREEN_AURA,false;
+      hateffect HAT_EF_C_Dragon_Green_Aura,false;
   - Id: 410330
     AegisName: C_Dragon_Red_Aura
     Name: Costume Red Aura Dragon
@@ -184010,30 +183952,36 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2540
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: |
-      hateffect HAT_EF_C_DRAGON_RED_AURA,true;
+      hateffect HAT_EF_C_Dragon_Red_Aura,true;
     UnEquipScript: |
-      hateffect HAT_EF_C_DRAGON_RED_AURA,false;
+      hateffect HAT_EF_C_Dragon_Red_Aura,false;
   - Id: 410331
     AegisName: C_Dragon_Yellow_Aura
     Name: Costume Yellow Aura Dragon
     Type: Armor
     Locations:
       Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2541
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
-      NoSell: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-    ArmorLevel: 1
-    View: 2541
     Script: |
-      hateffect HAT_EF_C_DRAGON_YELLOW_AURA,true;
+      hateffect HAT_EF_C_Dragon_Yellow_Aura,true;
     UnEquipScript: |
-      hateffect HAT_EF_C_DRAGON_YELLOW_AURA,false;
+      hateffect HAT_EF_C_Dragon_Yellow_Aura,false;
   - Id: 410332
     AegisName: Karasu_TenguMask
     Name: Karasu Tengu Mask
@@ -184521,7 +184469,7 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_AURA_OF_GHOST_S,false;
   - Id: 410364
-    AegisName: C_Wisdom_Core_Headphone
+    AegisName: aegis_410364
     Name: "Costume: Wisdom Core Headphones"
     Type: Armor
     Locations:
@@ -184536,6 +184484,14 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2594
+  - Id: 410368
+    AegisName: C_Perm_Frost_Oblivion
+    Name: Costume Permafrost Oblivion
+    Type: Armor
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2595
   - Id: 410370
     AegisName: C_Happy_Pierrot_Mask_V
     Name: Costume Happy Clown Mask (Middle)
@@ -184629,7 +184585,7 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 410456
-    AegisName: C_WH_Cat_Eyes
+    AegisName: aegis_410456
     Name: Costume White Cat's Eye    # !todo check english name
     Type: Armor
     Jobs:
@@ -184641,7 +184597,7 @@ Body:
     ArmorLevel: 1
     View: 2724
   - Id: 410457
-    AegisName: C_YL_Cat_Eyes
+    AegisName: aegis_410457
     Name: Costume Yellow Cat's Eye    # !todo check english name
     Type: Armor
     Jobs:
@@ -184661,8 +184617,8 @@ Body:
     ArmorLevel: 1
     View: 2730
   - Id: 410471
-    AegisName: C_Gear_Monocle
-    Name: Costume Gear Monocle
+    AegisName: aegis_410471
+    Name: Costume Gear Monocle    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Mid: true
@@ -184676,62 +184632,14 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2739
-  - Id: 410485
-    AegisName: C_Spot_Mike
-    Name: Costume Idol Standing Mic
-    Type: Armor
-    Locations:
-      Costume_Head_Mid: true
-    Trade:
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2000
-    Script: |
-      hateffect HAT_EF_C_SPOT_MIKE,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_SPOT_MIKE,false;
-  - Id: 410487
-    AegisName: C_Spot_Flower
-    Name: Costume Idol's Flower Stage
-    Type: Armor
-    Locations:
-      Costume_Head_Mid: true
-    Trade:
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 1893
-    Script: |
-      hateffect HAT_EF_C_SPOT_FLOWER,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_SPOT_FLOWER,false;
   - Id: 410491
-    AegisName: C_Violet_Starlight
-    Name: Costume Violet Starlight
+    AegisName: aegis_410491
+    Name: "Costume: Violet Starlight"    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2748
-  - Id: 410556
-    AegisName: C_Emperor_Penguin
-    Name: Costume Emperor Penguin
-    Type: Armor
-    Locations:
-      Costume_Head_Mid: true
-    ArmorLevel: 1
-    View: 2790
-  - Id: 410574
-    AegisName: C_Blink_Eyes_Chocolate
-    Name: Costume Blink Eyes Chocolate
-    Type: Armor
-    Locations:
-      Costume_Head_Mid: true
-    ArmorLevel: 1
-    View: 2795
   - Id: 420000
     AegisName: Isabella_Carrot
     Name: Isabella Carrot
@@ -186503,20 +186411,8 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Low: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2345
-    Script: |
-      hateffect HAT_EF_C_1ST_EVT_BALLOON_MSP,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_1ST_EVT_BALLOON_MSP,false;
   - Id: 420196
     AegisName: C_Sugared_Fruit_Stick
     Name: Costume Fruit Stick
@@ -187732,24 +187628,13 @@ Body:
     ArmorLevel: 1
     View: 2546
   - Id: 420336
-    AegisName: C_Queen_of_Calamity
-    Name: Costume Queen of Calamity
+    AegisName: aegis_420336
+    Name: Costume
     Type: Armor
     Locations:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 2530
-  - Id: 420337
-    AegisName: C_Ancient_Rune
-    Name: Costume Ancient Runes
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    Script: |
-      hateffect HAT_EF_C_ANCIENT_RUNE,true;
-    UnEquipScript: |
-      hateffect HAT_EF_C_ANCIENT_RUNE,false;
   - Id: 420338
     AegisName: C_CLB_SS_LL
     Name: Costume Shiba Says Luke
@@ -188454,7 +188339,7 @@ Body:
       skill "RG_COMPULSION",5;
   - Id: 420426
     AegisName: C_WH_Fox_Hood_Twin_N
-    Name: Costume White Fox Hood Twin (No Decoration)
+    Name: Costume White Fox Hood Twin (without decoration)
     Type: Armor
     Locations:
       Costume_Head_Low: true
@@ -188552,6 +188437,14 @@ Body:
       hateffect HAT_EF_HANMAC_MUNCH,true;
     UnEquipScript: |
       hateffect HAT_EF_HANMAC_MUNCH,false;
+  - Id: 420501
+    AegisName: C_Hot_Spring
+    Name: Costume Hot Spring
+    Type: Armor
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 2684
   - Id: 420511
     AegisName: C_Over_Cloud
     Name: Costume Over the Clouds
@@ -188584,15 +188477,15 @@ Body:
     View: 2697
   - Id: 420515
     AegisName: C_Wonderful_Long
-    Name: Costume Wonderful Long
+    Name: Costume Wonderful Long    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 2698
   - Id: 420516
-    AegisName: C_Forest_Friends
-    Name: Costume Forest Friends
+    AegisName: aegis_420516
+    Name: Costume Forest Friends    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Low: true
@@ -188626,7 +188519,7 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_DIVINE_SKY_INVITE,false;
   - Id: 420553
-    AegisName: C_Snug_Nyar_Hair
+    AegisName: aegis_420553
     Name: Costume Fluffy Nyar Hair    # !todo check english name
     Type: Armor
     Locations:
@@ -188643,7 +188536,7 @@ Body:
     View: 2728
   - Id: 420570
     AegisName: C_Feather_Hair_TT
-    Name: Costume Winged Twin Hair
+    Name: Costume Winged Twin Hair    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Low: true
@@ -188651,7 +188544,7 @@ Body:
     View: 2734
   - Id: 420571
     AegisName: C_Feather_Hair_BD
-    Name: Costume Feather Blonde Hair
+    Name: Costume Winged Bronze Hair    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Low: true
@@ -188677,104 +188570,40 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_C_NIGHTMARE_CHAIN,false;
   - Id: 420642
-    AegisName: C_OpenAir_Headset_Red
-    Name: Costume Open Air Headset (Red)
+    AegisName: aegis_420642
+    Name: Costume Open Air Headphones (Red)    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 2716
-  - Id: 420702
-    AegisName: aegis_420702
-    Name: Costume Eclipse Scarf    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2688
-  - Id: 420703
-    AegisName: C_Aurelie_Hair
-    Name: Costume Aurelie Hair
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2789
-  - Id: 420726
-    AegisName: aegis_420726
-    Name: Costume Orange Rear Ribbon
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2704
-  - Id: 420727
-    AegisName: C_Lots_Braided_Hair
-    Name: Costume Lots Braided Hair
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2794
-  - Id: 420728
-    AegisName: C_Love_Piece_BL
-    Name: Costume Heart Chocolate in Mouth    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2796
   - Id: 420729
     AegisName: C_CLB_GAT_bye
-    Name: Costume Goodbye Five Eagle Brothers    # !todo check english name
+    Name: Costume Goodbye! Five Eagle brothers!
     Type: Armor
     Locations:
       Costume_Head_Low: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2802
   - Id: 420730
     AegisName: C_CLB_GAT_go
-    Name: Costume Let's go Five Eagle Brothers    # !todo check english name
+    Name: Costume Dispatch! Five Eagle Brothers!
     Type: Armor
     Locations:
       Costume_Head_Low: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
     ArmorLevel: 1
     View: 2803
   - Id: 420731
     AegisName: C_CLB_GAT_doc
-    Name: Costume Emergency Communication    # !todo check english name
+    Name: Dr. Costume's Urgent Communication
     Type: Armor
     Locations:
       Costume_Head_Low: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
     ArmorLevel: 1
     Script: |
-      hateffect HAT_EF_C_CLB_GAT_DOC,true;
+      hateffect HAT_EF_C_CLB_GAT_doc,true;
     UnEquipScript: |
-      hateffect HAT_EF_C_CLB_GAT_DOC,false;
+      hateffect HAT_EF_C_CLB_GAT_doc,false;
   - Id: 430001
     AegisName: C_Helm_Of_Ra
     Name: Costume Hat of the Sun God
@@ -188937,108 +188766,6 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 2590
-  - Id: 430025
-    AegisName: C_CLB_GAT_BK
-    Name: Costume Leader of the Galaxy    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2804
-  - Id: 430026
-    AegisName: C_CLB_GAT_G1
-    Name: Costume Eagle Ken    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2797
-  - Id: 430027
-    AegisName: C_CLB_GAT_G2
-    Name: Costume Condor Joe    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2798
-  - Id: 430028
-    AegisName: C_CLB_GAT_G3
-    Name: Costume Swan Jun    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2799
-  - Id: 430029
-    AegisName: C_CLB_GAT_G4
-    Name: Costume Swallow Jinpei    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2800
-  - Id: 430030
-    AegisName: C_CLB_GAT_G5
-    Name: Costume Owl    # !todo check english name
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-    Trade:
-      NoDrop: true
-      NoTrade: true
-      NoCart: true
-      NoSell: true
-      NoGuildStorage: true
-      NoMail: true
-      NoAuction: true
-    ArmorLevel: 1
-    View: 2801
   - Id: 435000
     AegisName: C_Sausage
     Name: Costume Sausage Princess    # !todo check english name
@@ -189048,6 +188775,102 @@ Body:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 2320
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430025
+    AegisName: C_CLB_GAT_BK
+    Name: Costume The Leader of Galactor
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2804
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430026
+    AegisName: C_CLB_GAT_G1
+    Name: Costume Eagle Ken
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2797
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430027
+    AegisName: C_CLB_GAT_G2
+    Name: Costume Condor Joe
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2798
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430028
+    AegisName: C_CLB_GAT_G3
+    Name: Costume Swan Jun
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2799
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430029
+    AegisName: C_CLB_GAT_G4
+    Name: Costume Swallow Jinpei
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2800
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 430030
+    AegisName: C_CLB_GAT_G5
+    Name: Costume Owl
+    Type: Armor
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2801
     Trade:
       NoDrop: true
       NoTrade: true
@@ -189483,16 +189306,6 @@ Body:
       Costume_Head_Low: true
     ArmorLevel: 1
     View: 2607
-  - Id: 440035
-    AegisName: C_Malangmalang
-    Name: Costume Malangmalang
-    Type: Armor
-    Locations:
-      Costume_Head_Top: true
-      Costume_Head_Mid: true
-      Costume_Head_Low: true
-    ArmorLevel: 1
-    View: 2806
   - Id: 450000
     AegisName: IDTest_armor
     Name: IDTest armor
@@ -203861,7 +203674,6 @@ Body:
       .@r = getrefine();
       bonus bMdef,15;
       bonus bMatkRate,15;
-      bonus2 bSubClass,Class_Normal,5;
       bonus2 bSubClass,Class_Boss,5;
       bonus bMaxHPrate,4*.@r;
       if (.@r>=7) {
@@ -206631,7 +206443,6 @@ Body:
          bonus bAtkRate,7;
          bonus bMatkRate,7;
          if (.@r>=9) {
-            bonus bShortAtkRate,10;
             bonus2 bMagicAtkEle,Ele_Holy,10;
             if (.@r>=11) {
                bonus bFixedCast,-500;
@@ -210305,14 +210116,6 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 75
-  - Id: 480060
-    AegisName: C_Wing_Of_Angel_Move_GR
-    Name: Costume Wavy Green Angel Wings
-    Type: Armor
-    Locations:
-      Costume_Garment: true
-    ArmorLevel: 1
-    View: 78
   - Id: 480062
     AegisName: E_Illusion_Engine_A
     Name: Illusion Engine Wing Type A (Bound)
@@ -210367,7 +210170,6 @@ Body:
     AegisName: Storm_Muffler
     Name: Storm Muffler
     Type: Armor
-    Weight: 300
     Defense: 12
     Locations:
       Garment: true
@@ -213222,11 +213024,10 @@ Body:
       bonus bMatk,BaseLevel;
       bonus bMaxHP,BaseLevel*20;
       bonus bMaxSP,BaseLevel*2;
-      if (.@r>=5) {
+      if (.@r>=5)
          bonus2 bSubEle,Ele_Holy,80;
-         if (.@r>=7)
-            bonus2 bSPDrainRate,20,2;
-      }
+      if (.@r>=7)
+         bonus2 bHPDrainRate,1000,2;
   - Id: 480246
     AegisName: C_Valkyrie_Spear
     Name: Costume Valkyrie Spear
@@ -216934,6 +216735,14 @@ Body:
              bonus2 bSkillAtk,"LG_CANNONSPEAR",70;
          }
       }
+  - Id: 480485
+    AegisName: C_Call_Octo
+    Name: Costume Deep Sea Octopus's Call
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 238
   - Id: 480486
     AegisName: C_Shiba_Tail
     Name: Costume Shiba Inu Tail
@@ -216950,6 +216759,14 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 240
+  - Id: 480488
+    AegisName: C_Juncea_Wing
+    Name: Costume Wings of Yunkea
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 241
   - Id: 480492
     AegisName: C_Alice_Broom
     Name: Costume Alice's Broom
@@ -216967,7 +216784,7 @@ Body:
     ArmorLevel: 1
     View: 243
   - Id: 480494
-    AegisName: C_Halloween_Candypouch
+    AegisName: aegis_480494
     Name: Costume Halloween Candy Pouch
     Type: Armor
     Locations:
@@ -217666,6 +217483,22 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 256
+  - Id: 480525
+    AegisName: C_Pitaya_GG_Parfait
+    Name: Costume Pitaya Garden Parfait
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 257
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 480526
     AegisName: Occult_Nature_Cape_LT
     Name: Graceful Force of Nature Cloak-LT
@@ -217910,6 +217743,22 @@ Body:
             bonus2 bMagicAddRace2,RC2_Destroyed_Valkyrie_Realm,10;
          }
       }
+  - Id: 480555
+    AegisName: C_Lapine_Wing
+    Name: Costume Laphine Wings
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 260
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 480556
     AegisName: C_Blue_Rose_Parasol
     Name: Costume Blue Rose Parasol
@@ -217918,6 +217767,14 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 261
+  - Id: 480560
+    AegisName: C_Resurrection_Bow
+    Name: Costume Resurrection Bow
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 263
   - Id: 480565
     AegisName: C_CLB_HM_Noni
     Name: Costume Riding Noni Bag    # !todo check english name
@@ -217941,6 +217798,22 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 259
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 480581
+    AegisName: C_I_Samurai_Sword
+    Name: Costume Samurai Twin Sword
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 265
     Trade:
       NoDrop: true
       NoTrade: true
@@ -218021,9 +217894,25 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 278
+  - Id: 480620
+    AegisName: C_Sorcerer_Cape
+    Name: Costume Sorcerer Cape
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 280
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 480627
     AegisName: C_2025RosFesta
-    Name: Costume ROS 2025 Champion Coat
+    Name: Costume ROS Victory Robe    # !todo check english name
     Type: Armor
     Locations:
       Costume_Garment: true
@@ -218034,16 +217923,16 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_C_2025ROSFESTA,false;
   - Id: 480629
-    AegisName: C_Clock_Rod
-    Name: Costume Clock Rod
+    AegisName: aegis_480629
+    Name: Costume Clark Lord    # !todo check english name
     Type: Armor
     Locations:
       Costume_Garment: true
     ArmorLevel: 1
     View: 283
   - Id: 480631
-    AegisName: C_Detective_Mag_Glass
-    Name: Costume Detective's Magnifying Glass
+    AegisName: aegis_480631
+    Name: Costume Detective's Magnifying Glass    # !todo check english name
     Type: Armor
     Locations:
       Costume_Garment: true
@@ -218057,6 +217946,14 @@ Body:
       Costume_Garment: true
     ArmorLevel: 1
     View: 286
+  - Id: 480658
+    AegisName: C_Arcanum_Corvus_Corax
+    Name: Costume Arcanum Corvus Corax
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 289
   - Id: 480669
     AegisName: aegis_480669
     Name: Executioner's Cloak    # !todo check english name
@@ -218170,7 +218067,7 @@ Body:
       .@r = getrefine();
       bonus bPAtk,12;
       bonus bAtkRate,5;
-      bonus bNonCritAtkRate,5*(.@r/2);
+      bonus bShortAtkRate,5*(.@r/2);
       bonus bBaseAtk,25*(.@r/2);
       bonus2 bAddSize,Size_All,4*(.@r/3);
       if (.@r>=7) {
@@ -218195,7 +218092,7 @@ Body:
                bonus bPow,5;
                bonus bCon,5;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bNonCritAtkRate,15;
+                  bonus bShortAtkRate,15;
                   bonus bPAtk,7;
                }
             }
@@ -218393,30 +218290,6 @@ Body:
             }
          }
       }
-  - Id: 480699
-    AegisName: C_Scepter_SV
-    Name: Costume Silver Scepter
-    Type: Armor
-    Locations:
-      Costume_Garment: true
-    ArmorLevel: 1
-    View: 296
-  - Id: 480717
-    AegisName: C_Giant_Chained_Bear
-    Name: Costume Giant Chained Bear
-    Type: Armor
-    Locations:
-      Costume_Garment: true
-    ArmorLevel: 1
-    View: 297
-  - Id: 480718
-    AegisName: C_Sweet_Folk
-    Name: Costume Sweet Folk
-    Type: Armor
-    Locations:
-      Costume_Garment: true
-    ArmorLevel: 1
-    View: 298
   - Id: 490004
     AegisName: Atker_Ring
     Name: Attacker Booster Ring
@@ -227813,7 +227686,7 @@ Body:
       bonus2 bSkillAtk,"GN_CART_TORNADO",BaseLevel/2;
       bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",BaseLevel/10;
   - Id: 490658
-    AegisName: Memento_ME_IQ
+    AegisName: aegis_490658
     Name: Memento Memory (Inquisitor)
     Type: Armor
     Weight: 100
@@ -227833,7 +227706,7 @@ Body:
       bonus bMaxHPrate,10;
       bonus2 bAddRace,RC_All,15;
   - Id: 490659
-    AegisName: Comp_Memento_ME_IQ
+    AegisName: aegis_490659
     Name: "[Not For Sale] Memento Memory (Inquisitor)"
     Type: Armor
     Weight: 100
@@ -227880,7 +227753,7 @@ Body:
       bonus bCritical,10;
       bonus2 bAddRace,RC_All,10;
   - Id: 490661
-    AegisName: Comp_Memento_MI_WH
+    AegisName: aegis_490661
     Name: "[Not For Sale] Memento Mind (Wind Hawk)"
     Type: Armor
     Weight: 100
@@ -228032,7 +227905,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_All,15;
       bonus bDelayrate,-5;
   - Id: 490670
-    AegisName: Memento_ME_CD
+    AegisName: aegis_490670
     Name: Memento Memory (Cardinal)
     Type: Armor
     Weight: 100
@@ -228052,7 +227925,7 @@ Body:
       bonus bCritical,15;
       bonus2 bAddRace,RC_All,15;
   - Id: 490671
-    AegisName: Comp_Memento_ME_CD
+    AegisName: aegis_490671
     Name: "[Not For Sale] Memento Memory (Cardinal)"
     Type: Armor
     Weight: 100
@@ -228079,7 +227952,7 @@ Body:
       bonus bCritical,15;
       bonus2 bAddRace,RC_All,15;
   - Id: 490672
-    AegisName: Memento_MI_EM
+    AegisName: aegis_490672
     Name: Memento Mind (Elemental Master)
     Type: Armor
     Weight: 100
@@ -228099,7 +227972,7 @@ Body:
       bonus bSpl,5;
       bonus2 bMagicAddRace,RC_All,10;
   - Id: 490673
-    AegisName: Comp_Memento_MI_EM
+    AegisName: aegis_490673
     Name: "[Not For Sale] Memento Mind (Elemental Master)"
     Type: Armor
     Weight: 100
@@ -228126,7 +227999,7 @@ Body:
       bonus bSpl,5;
       bonus2 bMagicAddRace,RC_All,10;
   - Id: 490674
-    AegisName: Memento_ME_EM
+    AegisName: aegis_490674
     Name: Memento Memory (Elemental Master)
     Type: Armor
     Weight: 100
@@ -228146,7 +228019,7 @@ Body:
       bonus bSpl,10;
       bonus2 bMagicAddRace,RC_All,15;
   - Id: 490675
-    AegisName: Comp_Memento_ME_EM
+    AegisName: aegis_490675
     Name: "[Not for Sale] Memento Memory (Elemental Master)"
     Type: Armor
     Weight: 100
@@ -228173,7 +228046,7 @@ Body:
       bonus bSpl,10;
       bonus2 bMagicAddRace,RC_All,15;
   - Id: 490676
-    AegisName: Memento_MI_CD
+    AegisName: aegis_490676
     Name: Memento Mind (Cardinal)
     Type: Armor
     Weight: 100
@@ -228193,7 +228066,7 @@ Body:
       bonus bCritical,10;
       bonus2 bAddRace,RC_All,10;
   - Id: 490677
-    AegisName: Comp_Memento_MI_CD
+    AegisName: aegis_490677
     Name: "[Not for Sale] Memento Mind (Cardinal)"
     Type: Armor
     Weight: 100
@@ -231494,20 +231367,20 @@ Body:
       bonus bBaseAtk,3*.@r;
       bonus bBaseAtk,3*(min(BaseLevel,195)/15);
       if (.@r>=7) {
-         bonus bDelayrate,-1*getskilllv("AS_LEFT");
-         if (.@r>=9) {
-            bonus bShortAtkRate,10;
-            bonus2 bSkillAtk,"ASC_METEORASSAULT",25;
-            bonus2 bSkillAtk,"GC_COUNTERSLASH",25;
-            if (.@r>=11) {
-               bonus2 bAddSize,Size_All,15;
-               bonus bDelayrate,-10;
-               if (.@r>=13) {
-                  bonus2 bSkillAtk,"ASC_METEORASSAULT",15;
-                  bonus2 bSkillAtk,"GC_COUNTERSLASH",15;
-               }
-            }
-         }
+         bonus bDelayrate,-1*getskilllv("KO_LEFT");
+      }
+      if (.@r>=9) {
+         bonus bShortAtkRate,10;
+         bonus2 bSkillAtk,"ASC_METEORASSAULT",25;
+         bonus2 bSkillAtk,"GC_COUNTERSLASH",25;
+      }
+      if (.@r>=11) {
+         bonus2 bAddSize,Size_All,15;
+         bonus bDelayrate,-10;
+      }
+      if (.@r>=13) {
+         bonus2 bSkillAtk,"ASC_METEORASSAULT",15;
+         bonus2 bSkillAtk,"GC_COUNTERSLASH",15;
       }
   - Id: 510018
     AegisName: MF_B_Dagger
@@ -234619,10 +234492,10 @@ Body:
       .@r = getrefine();
       bonus bPerfectHitAddRate,5;
       bonus2 bSkillAtk,"ABC_CHASING_BREAK",15+7*(.@r/4);
-      bonus bNonCritAtkRate,2*(.@r/3);
+      bonus bShortAtkRate,2*(.@r/3);
       bonus bBaseAtk,30*(.@r/3);
       if (.@r>=7) {
-         bonus bNonCritAtkRate,25;
+         bonus bShortAtkRate,25;
          if (.@r>=9) {
             bonus bDelayrate,-10;
             bonus bPAtk,5;
@@ -236690,7 +236563,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"IG_IMPERIAL_CROSS",10;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -240148,20 +240021,20 @@ Body:
       bonus bAtkRate,(.@r/3);
       bonus bBaseAtk,25*(.@r/3);
       if (.@r>=7) {
-         bonus bNonCritAtkRate,15;
+         bonus bShortAtkRate,15;
          bonus bVariableCastrate,-10;
          if (.@r>=9) {
             bonus2 bSkillAtk,"SKE_SKY_MOON",20;
             if (.@r>=12) {
                bonus bShortAtkRate,10;
                if (getskilllv("SKE_MIDNIGHT_KICK")>=5 && getskilllv("SKE_DAWN_BREAK")>=5) {
-                  autobonus3 "{ .@r = getrefine(); bonus bNonCritAtkRate,15; bonus2 bSkillAtk,\"SKE_MIDNIGHT_KICK\",4*.@r; bonus2 bSkillAtk,\"SKE_DAWN_BREAK\",4*.@r; bonus4 bAutoSpellOnSkill,\"SKE_SKY_MOON\",\"SKE_DAWN_BREAK\",5,1000; bonus4 bAutoSpellOnSkill,\"SKE_DAWN_BREAK\",\"SKE_MIDNIGHT_KICK\",5,1000; }",1000,150000,"SKE_ENCHANTING_SKY";
+                  autobonus3 "{ .@r = getrefine(); bonus bShortAtkRate,15; bonus2 bSkillAtk,\"SKE_MIDNIGHT_KICK\",4*.@r; bonus2 bSkillAtk,\"SKE_DAWN_BREAK\",4*.@r; bonus4 bAutoSpellOnSkill,\"SKE_SKY_MOON\",\"SKE_DAWN_BREAK\",5,1000; bonus4 bAutoSpellOnSkill,\"SKE_DAWN_BREAK\",\"SKE_MIDNIGHT_KICK\",5,1000; }",1000,150000,"SKE_ENCHANTING_SKY";
                }
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bNonCritAtkRate,10;
+         bonus bShortAtkRate,10;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"SKE_SKY_MOON",15;
             if (.@g>=ENCHANTGRADE_B) {
@@ -240264,10 +240137,10 @@ Body:
       .@r = getrefine();
       bonus bPerfectHitAddRate,5;
       bonus2 bSkillAtk,"SKE_STAR_LIGHT_KICK",15+7*(.@r/4);
-      bonus bNonCritAtkRate,2*(.@r/3);
+      bonus bShortAtkRate,2*(.@r/3);
       bonus bBaseAtk,30*(.@r/3);
       if (.@r>=7) {
-         bonus bNonCritAtkRate,25;
+         bonus bShortAtkRate,25;
          if (.@r>=9) {
             bonus bAspdRate,10;
             bonus bPAtk,5;
@@ -249339,7 +249212,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",10;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -251154,7 +251027,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",10;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -253395,7 +253268,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"BO_DUST_EXPLOSION",10;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -253439,20 +253312,20 @@ Body:
       if (.@r>=7) {
          bonus2 bSkillAtk,"MT_SPARK_BLASTER",15;
          if (.@r>=9) {
-            bonus bNonCritAtkRate,15;
+            bonus bShortAtkRate,15;
             bonus bPAtk,7;
          }
       }
       if (.@r>=12) {
          bonus2 bSkillAtk,"MT_ENERGY_CANNONADE",20;
          if (.@g>=ENCHANTGRADE_A) {
-            autobonus3 "{ .@r = getrefine(); bonus2 bSkillCooldown,\"MT_SPARK_BLASTER\",-150; bonus bNonCritAtkRate,20; bonus2 bSkillAtk,\"MT_SPARK_BLASTER\",15; bonus2 bSkillAtk,\"MT_ENERGY_CANNONADE\",8*.@r; }",1000,30000,"MT_ENERGY_CANNONADE";
+            autobonus3 "{ .@r = getrefine(); bonus2 bSkillCooldown,\"MT_SPARK_BLASTER\",-150; bonus bShortAtkRate,20; bonus2 bSkillAtk,\"MT_SPARK_BLASTER\",15; bonus2 bSkillAtk,\"MT_ENERGY_CANNONADE\",8*.@r; }",1000,30000,"MT_ENERGY_CANNONADE";
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
          bonus bVariableCastrate,-10;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bNonCritAtkRate,10;
+            bonus bShortAtkRate,10;
             bonus bLongAtkRate,15;
             if (.@g>=ENCHANTGRADE_B) {
                bonus bVariableCastrate,-5;
@@ -253499,21 +253372,21 @@ Body:
       if (.@r>=7) {
          bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",15;
          if (.@r>=9) {
-            bonus bNonCritAtkRate,15;
+            bonus bShortAtkRate,15;
             bonus bPAtk,7;
          }
       }
       if (.@r>=12) {
          bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",20;
          if (.@g>=ENCHANTGRADE_A) {
-            autobonus3 "{ .@r = getrefine(); bonus2 bSkillCooldown,\"HN_DOUBLEBOWLINGBASH\",-200; bonus2 bAddEle,Ele_All,15; bonus bNonCritAtkRate,15; bonus2 bSkillAtk,\"ABC_CHASING_BREAK\",7*.@r; }",1000,150000,"MT_ENERGY_CANNONADE";
+            autobonus3 "{ .@r = getrefine(); bonus2 bSkillCooldown,\"HN_DOUBLEBOWLINGBASH\",-200; bonus2 bAddEle,Ele_All,15; bonus bShortAtkRate,15; bonus2 bSkillAtk,\"ABC_CHASING_BREAK\",7*.@r; }",1000,150000,"MT_ENERGY_CANNONADE";
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
          bonus bShortAtkRate,10;
          bonus bPAtk,7;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bNonCritAtkRate,15;
+            bonus bShortAtkRate,15;
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",15;
                if (.@g>=ENCHANTGRADE_A) {
@@ -257583,7 +257456,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"MT_POWERFUL_SWING",15;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -258508,7 +258381,7 @@ Body:
       bonus bAtkRate,(.@r/2);
       bonus bBaseAtk,20*(.@r/2);
       if (.@r>=7) {
-         bonus bNonCritAtkRate,15;
+         bonus bShortAtkRate,15;
          bonus bMaxHPrate,7;
          if (.@r>=9) {
             bonus bVariableCastrate,-10;
@@ -262018,7 +261891,7 @@ Body:
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"SS_KUNAIKAITEN",15;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bNonCritAtkRate,15;
+               bonus bShortAtkRate,15;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bPAtk,3*(.@r/2);
                }
@@ -265708,7 +265581,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -266517,7 +266390,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -268986,7 +268859,7 @@ Body:
     Jobs:
       Rebellion: true
     Classes:
-      Third: true
+      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -269058,13 +268931,13 @@ Body:
       if (.@r>=7) {
          bonus2 bSkillAtk,"NW_MIDNIGHT_FALLEN",15;
          if (.@r>=9) {
-            bonus bNonCritAtkRate,15;
+            bonus bShortAtkRate,15;
             bonus bPAtk,7;
             if (.@r>=12) {
                bonus2 bSkillAtk,"NW_MIDNIGHT_FALLEN",15;
                if (.@g>=ENCHANTGRADE_A) {
                   if (getskilllv("NW_WILD_FIRE")>=5) {
-                     autobonus3 "{ .@r = getrefine(); bonus bNonCritAtkRate,15; bonus4 bAutoSpellOnSkill,\"NW_SPIRAL_SHOOTING\",\"NW_WILD_FIRE\",5,1000; bonus2 bSkillAtk,\"NW_SPIRAL_SHOOTING\",5*.@r; bonus2 bSkillAtk,\"NW_WILD_FIRE\",5*.@r; }",1000,150000,"NW_HIDDEN_CARD";
+                     autobonus3 "{ .@r = getrefine(); bonus bShortAtkRate,15; bonus4 bAutoSpellOnSkill,\"NW_SPIRAL_SHOOTING\",\"NW_WILD_FIRE\",5,1000; bonus2 bSkillAtk,\"NW_SPIRAL_SHOOTING\",5*.@r; bonus2 bSkillAtk,\"NW_WILD_FIRE\",5*.@r; }",1000,150000,"NW_HIDDEN_CARD";
                   }
                }
             }
@@ -269073,7 +268946,7 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bVariableCastrate,-10;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bNonCritAtkRate,10;
+            bonus bShortAtkRate,10;
             bonus bLongAtkRate,15;
             if (.@g>=ENCHANTGRADE_B) {
                bonus bVariableCastrate,-5;

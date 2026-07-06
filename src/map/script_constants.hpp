@@ -1999,6 +1999,7 @@
 	export_constant(SC_CONTENTS_19);
 	export_constant(SC_CONTENTS_20);
 	export_constant(SC_OVERCOMING_CRISIS);
+	export_constant(SC_VIPSTATE);
 	export_constant(SC_CHASING);
 	export_constant(SC_FIRE_CHARM_POWER);
 	export_constant(SC_WATER_CHARM_POWER);
@@ -3473,6 +3474,7 @@
 	export_constant(EFST_C_BUFF_7);
 	export_constant(EFST_C_BUFF_8);
 	export_constant(EFST_C_BUFF_9);
+	export_constant(EFST_VIPSTATE);
 	export_constant(EFST_BLOCK);
 
 /// @APIHOOK_END
@@ -7397,6 +7399,12 @@
 	export_constant(IG_SELECT_DEC_PACK1);
 	export_constant(IG_SELECT_DEC_PACK2);
 	export_constant(IG_SELECT_DEC_PACK3);
+	export_constant(IG_SHIBA_PACK1);
+	export_constant(IG_SHIBA_PACK2);
+	export_constant(IG_SHIBA_PACK3);
+	export_constant(IG_SHIBA_PACK4);
+	export_constant(IG_SONIC_PACK3);
+	export_constant(IG_SONIC_PACK1);
 
 	/* unit stop walking */
 	export_constant(USW_NONE);

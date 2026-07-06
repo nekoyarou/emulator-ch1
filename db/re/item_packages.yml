@@ -1234,3 +1234,59 @@ Body:
       - Group: 1
         Items:
           - Item: C_Wonderful_Long_N
+  - Item: C_CLB_KP_Select_Box1
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_CLB_KP_DC
+      - Group: 1
+        Items:
+          - Item: C_CLB_KP_DMS
+  - Item: C_CLB_KP_Select_Box2
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_CLB_KP_SF
+      - Group: 1
+        Items:
+          - Item: C_CLB_KP_Ta
+  - Item: InkPainting_Select_Box
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_InkPainting_Day
+      - Group: 1
+        Items:
+          - Item: C_InkPainting_Night
+  - Item: Panda_Foot_Select_Box
+    Groups:
+      - Group: 0
+        Items:
+          - Item: aegis_1001908
+      - Group: 1
+        Items:
+          - Item: aegis_1001909
+  - Item: Eypgt_Costume_Select1
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_Guide_Of_Dead_Cap
+      - Group: 1
+        Items:
+          - Item: C_Wedjat
+  - Item: Eypgt_Costume_Select2
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_Libra_Of_Judgement
+      - Group: 1
+        Items:
+          - Item: C_Libra_Wing
+  - Item: Eypgt_Costume_Select3
+    Groups:
+      - Group: 0
+        Items:
+          - Item: C_Medjed_Text
+      - Group: 1
+        Items:
+          - Item: C_Guide_Of_Dead_Text

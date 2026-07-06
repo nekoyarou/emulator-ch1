@@ -1,0 +1,94 @@
+// @reloadnpcfile npc/custom/wsm/warper_zero.txt
+ch1fild1,106,84,4	script	Kyle	10606,{
+    mes "[Kyle]";
+    mes "I am the Gatekeeper of the Zerocell Sectors.";
+    mes "To open a rift, I require ^FF4500Mana Rings^000000 as fuel.";
+    next;
+    mes "Choose your destination, adventurer:";
+    
+    setarray .@menu$[0],
+        "^FFD700Zerocell Sector - Lux^000000",
+        "^FF4500Zerocell Sector - Knox^000000",
+        "^32CD32Zerocell Sector - Vita^000000",
+        "^9370DBZerocell Sector - Arc^000000",
+        "^808080Cancel^000000";
+    .@sel = select( .@menu$[0], .@menu$[1], .@menu$[2], .@menu$[3], .@menu$[4] );
+    
+    switch(.@sel) {
+        case 1: // Lux
+            if (countitem(1001996) < 50) {
+                mes "[Kyle]";
+                mes "The rift to ^FFD700Lux^000000 demands ^FF450050 Mana Rings^000000.";
+                mes "You have only " + countitem(1001996) + ".";
+                close;
+            }
+            delitem 1001996,50;
+            mes "[Kyle]";
+            mes "The golden light welcomes you.";
+            close2;
+            warp "ch1zero1",139,19;
+            end;
+
+        case 2: // Knox
+            if (countitem(1001996) < 75) {
+                mes "[Kyle]";
+                mes "The crimson gate of ^FF4500Knox^000000 requires ^FF450075 Mana Rings^000000.";
+                mes "You have only " + countitem(1001996) + ".";
+                close;
+            }
+            delitem 1001996,75;
+            mes "[Kyle]";
+            mes "Step into the inferno.";
+            close2;
+            warp "ch1zero2",152,19;
+            end;
+
+        case 3: // Vita
+            if (countitem(1001996) < 100) {
+                mes "[Kyle]";
+                mes "The verdant path to ^32CD32Vita^000000 needs ^FF4500100 Mana Rings^000000.";
+                mes "You have only " + countitem(1001996) + ".";
+                close;
+            }
+            delitem 1001996,100;
+            mes "[Kyle]";
+            mes "May life guide your steps.";
+            close2;
+            warp "ch1zero3",210,269;
+            end;
+
+        case 4: // Arc
+            if (countitem(1001996) < 125) {
+                mes "[Kyle]";
+                mes "The arcane veil of ^9370DBArc^000000 demands ^FF4500125 Mana Rings^000000.";
+                mes "You have only " + countitem(1001996) + ".";
+                close;
+            }
+            delitem 1001996,125;
+            mes "[Kyle]";
+            mes "Secrets await beyond the veil.";
+            close2;
+            warp "ch1zero4",245,52;
+            end;
+
+        case 5: // Cancel
+            mes "[Kyle]";
+            mes "Return when the rings are ready.";
+            close;
+    }
+    end;
+
+    OnInit:
+        initnpctimer;
+        end;
+
+    OnTimer30000:
+        npctalk "Adventurers! The Zerocell Sectors await! bring Mana Rings and claim your destiny!";
+        initnpctimer;
+        end;
+}
+
+ch1zero1,140,14,0	warp	#field	1,1,ch1fild1,104,79
+ch1zero2,149,19,0	warp	#field1	1,1,ch1fild1,104,79
+ch1zero3,213,269,0	warp	#field2	1,1,ch1fild1,104,79
+ch1zero4,244,62,0	warp	#field3	1,1,ch1fild1,104,79

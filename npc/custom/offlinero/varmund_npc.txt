@@ -1,0 +1,101 @@
+//=============================================================
+// NPC for Crafting Time Gap Weapons
+//=============================================================
+// @reloadnpcfile npc/custom/offlinero/varmund_npc.txt
+bl_depth2,210,264,2,2	script	Kkat	4_EVT_KKAT,{
+    mes "[Kkat]";
+    mes "Bro... I can craft Time Gap Weapons that are far more powerful than Time Dimension Weapons!";
+    next;
+	switch(select("Open Shop:Cancel")) {
+        case 1:
+            close2; // Close dialog before opening shop
+            callshop "barter_gap", 1; // Open barter shop
+            end; // Stop script after opening shop
+        case 2:
+            mes "[Kkat]";
+            mes "Come back again if you want to trade for armor!";
+            close; // Properly close dialog
+    }
+}
+
+//============================================================================================
+// NPC for Enchanting Time Gap Weapons
+//============================================================================================
+grademk,47,184,2,2	script	Azzam The Lucky	1_M_MERCHANT,{
+
+    mes "[Azzam The Lucky]";
+    mes "Yo, adventurer! I'm Azzam The Lucky, master of Time Gap enchantments!";
+    mes "Got a Time Gap weapon equipped? I can power up its 3rd or 4th slot with some sick gems!";
+    mes "What's your move?";
+    next;
+    switch(select("Enchant Time Gap Weapon:Cancel")) {
+                case 1: close2; item_enchant 150; end;
+
+                case 2: // Cancel
+                    mes "[Azzam The Lucky]";
+                    mes "Come back when you're ready, adventurer.";
+                    close;
+            }
+            end;
+        }
+
+//=============================================================
+// NPC for Crafting Time Dimensions Rune Crown
+//=============================================================
+ba_chess,25,19,4	script	Varmundt Artisan	4_EP17_MASTER_A,{
+    mes "[Varmundt Artisan]";
+    mes "Greetings, esteemed traveler. I am the Varmundt Artisan, a creation of the mansion's ancient magics.";
+    mes "With the proper materials, I can forge a Time Dimensions Rune Crown of unparalleled power.";
+    mes "How may I serve you today?";
+    next;
+	switch(select("Open Shop:Cancel")) {
+        case 1:
+            close2; // Close dialog before opening shop
+            callshop "barter_dimen", 1; // Open barter shop
+            end; // Stop script after opening shop
+        case 2:
+            mes "[Varmundt Artisan]";
+            mes "Come back again if you wish to trade for armor!";
+            close; // Properly close dialog
+    }
+}
+
+//=============================================================
+// NPC for Crafting Time Dimensions Rune Crown Materials
+//============================================================
+ba_chess,25,25,4	script	Abyss Researcher	4_EP17_MASTER_A,{
+    mes "[Abyss Researcher]";
+    mes "Greetings, esteemed traveler. I am the Abyss Researcher, a construct of Varmundt's arcane technologies.";
+    mes "I can synthesize materials essential for crafting Time Dimensions Rune Crowns.";
+    mes "Please select your desired service.";
+    next;
+		switch(select("Open Shop:Cancel")) {
+        case 1:
+            close2; // Close dialog before opening shop
+            callshop "barter_mat", 1; // Open barter shop
+            end; // Stop script after opening shop
+        case 2:
+            mes "[Abyss Researcher]";
+            mes "Come back again if you wish to trade for armor!";
+            close; // Properly close dialog
+    }
+}
+//=============================================================
+// NPC for Enchanting Time Dimensions Rune Crown
+//============================================================
+ba_chess,28,22,4	script	Varmundt Enchanter	4_EP17_MASTER_A,{
+
+    mes "[Varmundt Enchanter]";
+    mes "Greetings, esteemed traveler. I am the Varmundt Enchanter, crafted to imbue Time Dimensions Rune Crowns with potent enchantments.";
+    mes "Equip a crown in your headgear slot, and I shall enhance its power. What is your desire?";
+    next;
+    switch(select("Enchant Time Dimension Crown:Cancel")) {
+                case 1: close2; item_enchant 132; end;
+
+                case 2: // Cancel
+                    mes "[Varmundt Enchanter]";
+                    mes "Come back when you're ready, adventurer.";
+                    close;
+            }
+            end;
+        }

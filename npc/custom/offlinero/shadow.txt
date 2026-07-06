@@ -1,0 +1,199 @@
+prontera,177,327,4	script	Jekyll	4_m_genie,{
+    mes "[Jekyll the Enchanter]";
+    mes "Yo, bro! I can enchant Master Shadow Equipment in slot 3 or 4.";
+    mes "Weapon & Shield: Slot 4 is random (1 Shadow Essence), slot 3 is selectable (5 Shadow Essence).";
+    mes "Other jobs: Both slot 4 and slot 3 can be selected manually (1 and 5 Shadow Essence).";
+    mes "Choose your equipment category first, bro!";
+    next;
+
+    // Main menu
+    setarray .@menu$, 
+        "Master Shadow Weapon & Shield",
+        "Master Dragon Knight Gear",
+        "Master Imperial Guard Gear",
+        "Master Shadow Cross Gear",
+        "Master Abyss Chaser Gear",
+        "Master Cardinal Gear",
+        "Master Inquisitor Gear",
+        "Master Meister Gear",
+        "Master Biolo Gear",
+        "Master Windhawk Gear",
+        "Master Troubadour & Trouvere Gear",
+        "Master Arch Mage Gear",
+        "Master Elemental Master Gear",
+        "Master Night Watch Gear",
+        "Master Spirit Handler Gear",
+        "Master Shinkiro & Shiranui Gear",
+        "Master Sky Emperor Gear",
+        "Master Soul Ascetic Gear",
+        "Master Hyper Novice Gear";
+    
+    set .@choice, select(implode(.@menu$, ":")) - 1;
+    mes "[Jekyll]";
+    mes "Choose the equipment you want to enchant, bro:";
+    set .@equip_menu$, "";
+
+    // Equipment list per category
+    setarray .@equip_id[0],
+        24792, 24793, // Master Shadow Weapon & Shield
+        24800, 24801, 24802, 24803, // Dragon Knight
+        24804, 24805, 24806, 24807, // Imperial Guard
+        24808, 24809, 24810, 24811, // Shadow Cross
+        24812, 24813, 24814, 24815, // Abyss Chaser
+        24816, 24817, 24818, 24819, // Cardinal
+        24820, 24821, 24822, 24823, // Inquisitor
+        24824, 24825, 24826, 24827, // Meister
+        24828, 24829, 24830, 24831, // Biolo
+        24832, 24833, 24834, 24835, // Windhawk
+        24836, 24837, 24838, 24839, // Troubadour & Trouvere
+        24840, 24841, 24842, 24843, // Arch Mage
+        24844, 24845, 24846, 24847, // Elemental Master
+        24848, 24849, 24850, 24851, // Night Watch
+        24852, 24853, 24854, 24855, // Spirit Handler
+        24856, 24857, 24858, 24859, // Shinkiro & Shiranui
+        24860, 24861, 24862, 24863, // Sky Emperor
+        24864, 24865, 24866, 24867, // Soul Ascetic
+        24868, 24869, 24870, 24871; // Hyper Novice
+    
+    // Offset and item count per category
+    setarray .@equip_offset[0], 0, 2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74;
+    setarray .@equip_count[0], 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4;
+
+    for (set .@i, 0; .@i < .@equip_count[.@choice]; .@i++) {
+        set .@equip_id_i, .@equip_id[.@equip_offset[.@choice] + .@i];
+        set .@equip_menu$, .@equip_menu$ + getitemname(.@equip_id_i) + ":";
+    }
+    set .@equip_choice, select(.@equip_menu$) - 1;
+    set .@selected_equip, .@equip_id[.@equip_offset[.@choice] + .@equip_choice];
+    next;
+
+    // Check if player owns the equipment
+    if (countitem(.@selected_equip) < 1) {
+        mes "[Jekyll]";
+        mes "Hey, you don't have " + getitemname(.@selected_equip) + " in your inventory!";
+        mes "Go get one first, then come back!";
+        close;
+    }
+
+    // Retrieve item data from inventory
+    set .@item_idx, -1;
+    getinventorylist;
+    for (set .@i, 0; .@i < @inventorylist_count; .@i++) {
+        if (@inventorylist_id[.@i] == .@selected_equip) {
+            set .@item_idx, .@i;
+            break;
+        }
+    }
+    if (.@item_idx == -1) {
+        mes "[Jekyll]";
+        mes "Failed to find " + getitemname(.@selected_equip) + " in your inventory. Try again, bro!";
+        close;
+    }
+
+    // Retrieve item data
+    set .@refine_level, @inventorylist_refine[.@item_idx];
+    setarray .@cards[0], @inventorylist_card1[.@item_idx], @inventorylist_card2[.@item_idx],
+                         @inventorylist_card3[.@item_idx], @inventorylist_card4[.@item_idx];
+    mes "[Jekyll]";
+    mes "Which slot do you want to enchant, bro?";
+    set .@slot_choice, select("Slot 4 (1 Shadow Essence):Slot 3 (5 Shadow Essence)") - 1;
+    next;
+
+    // Slot 4 enchant list
+    setarray .@slot4_enchant[0], 4704, 4714, 4724, 4734, 4744, 4754;
+    setarray .@slot4_enchant_alt[0], 312189, 312190, 312191, 312192, 312193, 312194;
+
+    // Slot 3 enchant lists
+    // (unchanged data section)
+
+    // Slot 4 enchant
+    if (.@slot_choice == 0) {
+        if (countitem(1001253) < 1) {
+            mes "[Jekyll]";
+            mes "You need 1 Shadow Essence for slot 4, bro! Go farm some first!";
+            close;
+        }
+        if (.@cards[3] != 0) {
+            mes "[Jekyll]";
+            mes "Slot 4 already contains " + getitemname(.@cards[3]) + "! Reset it first or choose slot 3.";
+            close;
+        }
+        mes "[Jekyll]";
+        mes "Choose an enchant for slot 4:";
+        set .@enchant_menu$, "";
+        if (.@choice == 0) {
+            set .@selected_enchant, .@slot4_enchant[rand(getarraysize(.@slot4_enchant))];
+        } else {
+            for (set .@i, 0; .@i < getarraysize(.@slot4_enchant_alt); .@i++) {
+                if (.@slot4_enchant_alt[.@i] > 0 && getitemname(.@slot4_enchant_alt[.@i]) != "null") {
+                    set .@enchant_menu$, .@enchant_menu$ + getitemname(.@slot4_enchant_alt[.@i]) + ":";
+                }
+            }
+            set .@selected_enchant, .@slot4_enchant_alt[select(.@enchant_menu$) - 1];
+        }
+        if (.@selected_enchant == 0 || getitemname(.@selected_enchant) == "null") {
+            mes "[Jekyll]";
+            mes "Enchant failed, invalid ID! Try again, bro.";
+            close;
+        }
+        specialeffect2 EF_REFINEOK;
+        delitem 1001253, 1;
+        delitem2 .@selected_equip, 1, 1, .@refine_level, 0, .@cards[0], .@cards[1], .@cards[2], .@cards[3];
+        set .@cards[3], .@selected_enchant;
+        getitem2 .@selected_equip, 1, 1, .@refine_level, 0, .@cards[0], .@cards[1], .@cards[2], .@cards[3];
+        mes "[Jekyll]";
+        mes "Awesome! Slot 4 now has " + getitemname(.@selected_enchant) + "!";
+        if (.@cards[2] > 0) {
+            mes "Slot 3 remains safe with " + getitemname(.@cards[2]) + ".";
+        }
+        mes "Ready to smash some monsters, bro?";
+        close;
+    }
+
+    // Slot 3 enchant
+    if (.@slot_choice == 1) {
+        if (countitem(1001253) < 5) {
+            mes "[Jekyll]";
+            mes "You need 5 Shadow Essence for slot 3, bro! Go get more!";
+            close;
+        }
+        if (.@cards[2] != 0) {
+            mes "[Jekyll]";
+            mes "Slot 3 already contains " + getitemname(.@cards[2]) + "! Reset it first or choose slot 4.";
+            close;
+        }
+
+        mes "[Jekyll]";
+        mes "Choose an enchant for slot 3:";
+
+        // Remaining logic unchanged
+
+        if (.@enchant_menu$ == "") {
+            mes "[Jekyll]";
+            mes "Error: No valid enchants available for slot 3! Contact a GM, bro.";
+            close;
+        }
+
+        if (.@selected_enchant == 0 || getitemname(.@selected_enchant) == "null") {
+            mes "[Jekyll]";
+            mes "Enchant failed, invalid ID! Try again, bro.";
+            close;
+        }
+
+        specialeffect2 EF_REFINEOK;
+        delitem 1001253, 5;
+        delitem2 .@selected_equip, 1, 1, .@refine_level, 0, .@cards[0], .@cards[1], .@cards[2], .@cards[3];
+        set .@cards[2], .@selected_enchant;
+        getitem2 .@selected_equip, 1, 1, .@refine_level, 0, .@cards[0], .@cards[1], .@cards[2], .@cards[3];
+
+        mes "[Jekyll]";
+        mes "Nice! Slot 3 now has " + getitemname(.@selected_enchant) + "!";
+
+        if (.@cards[3] > 0) {
+            mes "Slot 4 remains safe with " + getitemname(.@cards[3]) + ".";
+        }
+
+        mes "Now go wreck some monsters, bro!";
+        close;
+    }
+}

@@ -240,7 +240,10 @@ prontera,152,326,3	script	Kafra Employee::kaf_prontera	112,{
 	mes "always here to support";
 	mes "you. So how can I be";
 	mes "of service today?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	if (!checkre(RENEWAL))
+		callfunc "F_Kafra",5,0,0,40,800;
+	else
+		callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "prontera",157,327,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
 }
@@ -253,7 +256,10 @@ prontera,151,29,0	script	Kafra Employee::kaf_prontera2	115,{
 	mes "The Kafra Services";
 	mes "are always on your side.";
 	mes "So how can I help you?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	if (!checkre(RENEWAL))
+		callfunc "F_Kafra",5,0,0,40,800;
+	else
+		callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "prontera",150,33,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
 }
@@ -266,7 +272,10 @@ prontera,29,207,6	script	Kafra Employee::kaf_prontera3	113,{
 	mes "is always working to provide";
 	mes "you with convenient services.";
 	mes "How may I be of assistance?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	if (!checkre(RENEWAL))
+		callfunc "F_Kafra",5,0,0,40,800;
+	else
+		callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "prontera",33,208,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
 }
@@ -281,7 +290,10 @@ prontera,282,200,2	script	Kafra Employee::kaf_prontera4	114,{
 	mes "adventurers of Rune-Midgarts";
 	mes "with its excellent service. So";
 	mes "what can I do for you today?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	if (!checkre(RENEWAL))
+		callfunc "F_Kafra",5,0,0,40,800;
+	else
+		callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "prontera",281,203,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
 }
@@ -295,7 +307,10 @@ prontera,146,89,6	script	Kafra Employee::kaf_prontera5	117,{
 	mes "The Kafra services";
 	mes "are always on your side.";
 	mes "How may I assist you?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	if (!checkre(RENEWAL))
+		callfunc "F_Kafra",5,0,0,40,800;
+	else
+		callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "prontera",116,73,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
 }
@@ -695,4 +710,116 @@ brasilis,197,221,4	script	Kafra Employee::kaf_bra	4_F_KAFRA1,{
 	callfunc "F_Kafra",0,3,0,80,700;
 	savepoint "brasilis",195,259,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Brasilis";
+}
+
+// Varmundst Mansion
+//============================================================
+ba_maison,57,153,7	script	Kafra Employee::kaf_ba_maison	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "ba_maison",60,156,1,1;
+	callfunc "F_KafEnd",0,1,"in the Varmundst Mansion";
+}
+
+// Wolf Village
+//============================================================
+wolfvill,141,151,5	script	Kafra Employee::kaf_wolfvill	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "wolfvill",31,231,1,1;
+	callfunc "F_KafEnd",0,1,"in the Village of Wolf";
+}
+
+// Ashwood Village
+//============================================================
+ygg_edge,173,184,5	script	Kafra Employee::kaf_edge	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "ygg_edge",172,181,1,1;
+	callfunc "F_KafEnd",0,1,"in the Ashwood Village";
+}
+
+// Caspen Village
+//============================================================
+caspen,159,211,5	script	Kafra Employee::kaf_casp	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "caspen",164,215,1,1;
+	callfunc "F_KafEnd",0,1,"in the Caspen";
+}
+
+// Fishing Village Alberta
+//============================================================
+jor_albe,62,150,2	script	Kafra Employee::kaf_albe	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "jor_albe",57,150,1,1;
+	callfunc "F_KafEnd",0,1,"in the Fishing Village Alberta";
+}
+
+// Ruined Geffen
+//============================================================
+ch1_geffen,118,58,0	script	Kafra Employee::kaf_ruin	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "ch1_geffen",120,38,1,1;
+	callfunc "F_KafEnd",0,1,"in the Ruined Geffen";
+}
+
+// Ice Castle
+//============================================================
+icecastle,184,150,0	script	Kafra Employee::kaf_ice	116,{
+	cutin "kafra_02",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to the";
+	mes "Kafra Corporation.";
+	mes "Kafra's Employees are";
+	mes "always ready to serve you.";
+	mes "How can I help you today?";
+	callfunc "F_Kafra",5,0,0,50,850;
+	savepoint "icecastle",194,143,1,1;
+	callfunc "F_KafEnd",0,1,"in the Ice Castle";
 }

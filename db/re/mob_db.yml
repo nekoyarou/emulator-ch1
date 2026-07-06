@@ -115093,24 +115093,334 @@ Body:
 #    AegisName: E_MANANANGGAL
 #  - Id: 22173
 #    AegisName: E_WAKWAK
-#  - Id: 22174
-#    AegisName: MD_PRI_RIGEL
-#  - Id: 22175
-#    AegisName: MD_PRI_RIGEL_AC
-#  - Id: 22176
-#    AegisName: MD_PRI_RIGEL_ACS
+  - Id: 22174
+    AegisName: MD_PRI_RIGEL
+    Name: Rigel
+    Level: 275
+    Hp: 800000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 37102
+    Attack2: 24998
+    Defense: 358
+    MagicDefense: 138
+    Resistance: 1833
+    MagicResistance: 850
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 870
+    AttackMotion: 624
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22175
+    AegisName: MD_PRI_RIGEL_AC
+    Name: Rigel AC
+    Level: 275
+    Hp: 800000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 37102
+    Attack2: 24998
+    Defense: 358
+    MagicDefense: 138
+    Resistance: 1833
+    MagicResistance: 850
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 870
+    AttackMotion: 624
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+  - Id: 22176
+    AegisName: MD_PRI_RIGEL_ACS
+    Name: Rigel ACS
+    Level: 275
+    Hp: 800000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 37102
+    Attack2: 24998
+    Defense: 358
+    MagicDefense: 138
+    Resistance: 1833
+    MagicResistance: 850
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 870
+    AttackMotion: 624
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
   - Id: 22177
     AegisName: MD_PRI_DRAGON_1
-    Name: MD_PRI_DRAGON_1
+    Name: Floral Pegasus
+    Level: 275
+    Hp: 700000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 67733
+    Attack2: 45409
+    Defense: 347
+    MagicDefense: 134
+    Resistance: 1741
+    MagicResistance: 807
+    Str: 486
+    Agi: 390
+    Vit: 386
+    Int: 311
+    Dex: 522
+    Luk: 520
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 624
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Energy_Of_Spring
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
+    Drops:
+      - Item: Energy_Of_Spring
+        Rate: 2000
+      - Item: Energy_Of_Spring
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Spring_Material_1
+        Rate: 500
+      - Item: Spring_Material_2
+        Rate: 500
+      - Item: Spring_Material_3
+        Rate: 500
   - Id: 22178
     AegisName: MD_PRI_DRAGON_2
-    Name: MD_PRI_DRAGON_2
+    Name: Coral Marine
+    Level: 275
+    Hp: 700000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 65408
+    Attack2: 43805
+    Defense: 213
+    MagicDefense: 241
+    Resistance: 1020
+    MagicResistance: 1682
+    Str: 324
+    Agi: 303
+    Vit: 330
+    Int: 445
+    Dex: 521
+    Luk: 520
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 185
+    AttackDelay: 864
+    AttackMotion: 864
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Energy_Of_Summer
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
+    Drops:
+      - Item: Energy_Of_Summer
+        Rate: 2000
+      - Item: Energy_Of_Summer
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Summer_Material_1
+        Rate: 500
+      - Item: Summer_Material_2
+        Rate: 500
+      - Item: Summer_Material_3
+        Rate: 500
   - Id: 22179
     AegisName: MD_PRI_DRAGON_3
-    Name: MD_PRI_DRAGON_3
+    Name: Coral Marine
+    Level: 275
+    Hp: 700000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 52830
+    Attack2: 35540
+    Defense: 213
+    MagicDefense: 241
+    Resistance: 1399
+    MagicResistance: 2324
+    Str: 415
+    Agi: 428
+    Vit: 467
+    Int: 485
+    Dex: 532
+    Luk: 525
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 170
+    AttackDelay: 504
+    AttackMotion: 960
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Energy_Of_Autumn
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
+    Drops:
+      - Item: Energy_Of_Autumn
+        Rate: 2000
+      - Item: Energy_Of_Autumn
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Autumn_Material_1
+        Rate: 500
+      - Item: Autumn_Material_2
+        Rate: 500
+      - Item: Autumn_Material_3
+        Rate: 500
   - Id: 22180
     AegisName: MD_PRI_DRAGON_4
-    Name: MD_PRI_DRAGON_4
+    Name: Monarch Penguin
+    Level: 275
+    Hp: 700000000
+    BaseExp: 0
+    JobExp: 0
+    #MvpExp:
+    Attack: 68229
+    Attack2: 45786
+    Defense: 347
+    MagicDefense: 134
+    Resistance: 1741
+    MagicResistance: 807
+    Str: 486
+    Agi: 390
+    Vit: 386
+    Int: 311
+    Dex: 552
+    Luk: 515
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 1260
+    AttackMotion: 192
+    DamageMotion: 360
+    DamageTaken: 1
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Energy_Of_Winter
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
+    Drops:
+      - Item: Energy_Of_Winter
+        Rate: 2000
+      - Item: Energy_Of_Winter
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Winter_Material_1
+        Rate: 500
+      - Item: Winter_Material_2
+        Rate: 500
+      - Item: Winter_Material_3
+        Rate: 500
 #  - Id: 22181
 #    AegisName: MD_COMMON_P
 #  - Id: 22182
